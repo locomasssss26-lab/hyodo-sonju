@@ -1,0 +1,3200 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1E3A8A">
+<meta name="description" content="어르신을 위한 쉬운 디지털 길잡이 - 무인주문기, 스마트폰, 택시, 영상통화, QR코드, 병원 접수까지 천천히 연습하는 배움터">
+<title>효도 손주 - 어르신을 위한 쉬운 디지털 길잡이</title>
+<style>
+/* ============================================================
+   효도 손주 v2 - 완전 자체 CSS (외부 CDN/웹폰트 없음)
+   ============================================================ */
+:root{
+  --base-font-size:20px;
+  --cream:#FAF6F0;
+  --navy:#1E3A8A;
+  --navy-dark:#172554;
+  --ink:#1E293B;
+  --muted:#475569;
+  --line:#CBD5E1;
+  --orange:#EA580C;
+  --amber:#FBBF24;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{
+  font-size:var(--base-font-size);
+  background:var(--cream);
+  color:var(--ink);
+  -webkit-text-size-adjust:100%;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Nanum Gothic",
+    "Helvetica Neue",Arial,sans-serif;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+h1,h2,h3,h4,p,ol,ul,figure{margin:0}
+ol,ul{padding-left:1.15em}
+li{margin:.3rem 0}
+button{font-family:inherit;font-size:1rem;color:inherit}
+svg{display:block;max-width:100%}
+.hidden{display:none !important}
+
+/* ---------- 레이아웃 ---------- */
+.wrap{
+  max-width:56rem;
+  margin:0 auto;
+  padding:1.1rem .9rem calc(2.5rem + env(safe-area-inset-bottom));
+}
+html[data-wide] .wrap{max-width:66rem}
+@media (min-width:1100px){ html[data-wide] .wrap{max-width:74rem} }
+
+/* ---------- 상단 바 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--navy);color:#fff;
+  border-bottom:4px solid var(--navy-dark);
+  box-shadow:0 .3rem .9rem rgba(15,23,42,.28);
+}
+.topbar-inner{
+  max-width:56rem;margin:0 auto;
+  padding:.6rem .7rem;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;
+}
+html[data-wide] .topbar-inner{max-width:66rem}
+@media (min-width:1100px){ html[data-wide] .topbar-inner{max-width:74rem} }
+.topbar-left{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.brand{
+  display:flex;align-items:center;gap:.4rem;
+  font-size:.85rem;font-weight:900;color:#dbeafe;
+  padding:.2rem .1rem;letter-spacing:-.01em;
+}
+.fontsize-box{
+  display:flex;align-items:center;gap:.25rem;
+  background:var(--navy-dark);
+  padding:.25rem;border-radius:.85rem;
+  border:1px solid rgba(147,197,253,.45);
+}
+.fontsize-label{font-size:.72rem;font-weight:900;color:#dbeafe;padding:0 .3rem}
+.fs-btn{
+  border:none;background:transparent;color:#fff;
+  font-size:.82rem;font-weight:900;
+  padding:.45rem .6rem;border-radius:.6rem;cursor:pointer;min-height:2.3rem;
+}
+.fs-btn.on{background:var(--amber);color:#0f172a}
+
+/* ---------- 버튼 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  border-radius:1rem;border:2px solid transparent;
+  padding:.65rem 1.05rem;min-height:3rem;
+  font-size:1rem;font-weight:800;line-height:1.25;
+  cursor:pointer;text-decoration:none;
+  transition:transform .12s ease, filter .15s ease, background-color .15s ease;
+  -webkit-user-select:none;user-select:none;
+}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-lg{padding:.95rem 1.3rem;font-size:1.15rem;min-height:3.6rem;border-radius:1.15rem}
+.btn-sm{padding:.4rem .75rem;font-size:.85rem;min-height:2.4rem;border-radius:.75rem}
+.btn-block{display:flex;width:100%}
+.btn-home{background:var(--amber);border-color:#D97706;color:#0f172a}
+.btn-home:hover{background:#FCD34D}
+.btn-back{background:#fff;border-color:var(--line);color:#0f172a}
+.btn-navy{background:var(--navy);color:#fff;border-color:var(--navy-dark)}
+.btn-amber{background:var(--amber);color:#0f172a;border-color:#D97706}
+.btn-orange{background:var(--orange);color:#fff;border-color:#9A3412}
+.btn-green{background:#047857;color:#fff;border-color:#064E3B}
+.btn-blue{background:#1D4ED8;color:#fff;border-color:#1E3A8A}
+.btn-red{background:#DC2626;color:#fff;border-color:#991B1B}
+.btn-gray{background:#E2E8F0;color:#0f172a;border-color:#94A3B8}
+.btn-white{background:#fff;color:#0f172a;border-color:var(--line)}
+.btn-ghost{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn:hover{filter:brightness(1.06)}
+
+/* ---------- 카드/패널 ---------- */
+.card{
+  background:#fff;color:inherit;font:inherit;text-align:left;
+  border:3px solid var(--line);border-radius:1.25rem;
+  box-shadow:0 .4rem 0 var(--line);
+  padding:1.15rem;
+}
+button.card{width:100%;display:block;cursor:pointer;transition:transform .1s ease, box-shadow .1s ease, border-color .15s ease}
+button.card:active{transform:translateY(.25rem);box-shadow:0 .08rem 0 var(--line)}
+.card-flat{box-shadow:none;border-width:2px}
+.card-navy{border-color:var(--navy)}
+.card-orange{border-color:#F97316}
+.card-amber{border-color:#F59E0B}
+.card-green{border-color:#047857}
+.card-blue{border-color:#2563EB}
+.card-red{border-color:#DC2626}
+.card-purple{border-color:#7E22CE}
+.panel{background:#fff;border:3px solid var(--line);border-radius:1.25rem;padding:1.15rem}
+.panel-navy{border-color:var(--navy)}
+.panel-orange{border-color:#F97316}
+.panel-amber{border-color:#F59E0B}
+.panel-green{border-color:#047857}
+.panel-blue{border-color:#2563EB}
+.panel-red{border-color:#DC2626}
+.panel-purple{border-color:#7E22CE}
+.panel-soft-amber{background:#FEF3C7}
+.panel-soft-blue{background:#EFF6FF}
+.panel-soft-green{background:#ECFDF5}
+.panel-soft-red{background:#FEF2F2}
+.panel-soft-orange{background:#FFF7ED}
+.panel-soft-purple{background:#FAF5FF}
+.panel-soft-gray{background:#F1F5F9}
+.panel-dark{background:#0F172A;color:#fff;border-color:#0F172A}
+
+/* ---------- 글자 ---------- */
+.h1{font-size:1.75rem;font-weight:900;color:var(--navy);line-height:1.3;letter-spacing:-.02em}
+.h2{font-size:1.38rem;font-weight:900;color:#0F172A;line-height:1.35;letter-spacing:-.01em}
+.h3{font-size:1.12rem;font-weight:900;color:#0F172A;line-height:1.4}
+.lead{font-size:1.02rem;font-weight:600;color:#334155;line-height:1.65}
+.body-txt{font-size:.98rem;font-weight:600;color:#334155;line-height:1.7}
+.small{font-size:.82rem;font-weight:700;color:#475569;line-height:1.6}
+.center{text-align:center}
+.strong{font-weight:900}
+.emoji-xl{font-size:3.6rem;line-height:1}
+.emoji-lg{font-size:2.6rem;line-height:1}
+.big-price{font-size:2rem;font-weight:900;color:#B91C1C;line-height:1.2}
+
+/* ---------- 간격/배치 유틸 ---------- */
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.row-between{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem}
+.row-top{display:flex;align-items:flex-start;gap:.7rem}
+.grow{flex:1 1 auto;min-width:0}
+.stack>*+*{margin-top:1rem}
+.stack-sm>*+*{margin-top:.55rem}
+.mt-2{margin-top:.55rem}
+.mt-3{margin-top:1rem}
+.grid{display:grid;gap:1.05rem}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr))}
+.grid-2-tight{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-menu{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:620px){ .grid-menu{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.divider{border:none;height:2px;background:#E2E8F0;margin:1rem 0}
+
+/* ---------- 알약 라벨 ---------- */
+.pill{
+  display:inline-block;padding:.22rem .65rem;border-radius:.6rem;
+  font-size:.78rem;font-weight:900;line-height:1.5;white-space:nowrap;
+}
+.pill-amber{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.pill-orange{background:var(--orange);color:#fff}
+.pill-navy{background:var(--navy);color:#fff}
+.pill-green{background:#047857;color:#fff}
+.pill-blue{background:#1D4ED8;color:#fff}
+.pill-red{background:#DC2626;color:#fff}
+.pill-gray{background:#E2E8F0;color:#334155}
+.pill-white{background:#fff;color:#0f172a;border:1px solid #CBD5E1}
+
+/* ---------- 손주 안내 말풍선 ---------- */
+.guide{
+  display:flex;align-items:flex-start;gap:.75rem;
+  background:#FEF3C7;border:4px solid #F97316;border-radius:1.35rem;
+  padding:1rem;box-shadow:0 .4rem 0 rgba(234,88,12,.18);
+}
+.guide-emoji{font-size:2.2rem;line-height:1.1;flex:none}
+.guide-label{display:inline-block;background:var(--orange);color:#fff;font-size:.7rem;font-weight:900;padding:.14rem .5rem;border-radius:.4rem}
+.guide-text{font-size:1.1rem;font-weight:900;color:#0F172A;line-height:1.5;margin-top:.3rem}
+
+/* ---------- 안내 상자 ---------- */
+.notice{border-radius:1rem;border:2px solid #CBD5E1;padding:.85rem 1rem;font-size:.92rem;font-weight:700;line-height:1.65;color:#334155}
+.notice-amber{background:#FFFBEB;border-color:#FCD34D;color:#78350F}
+.notice-blue{background:#EFF6FF;border-color:#93C5FD;color:#1E3A8A}
+.notice-green{background:#ECFDF5;border-color:#6EE7B7;color:#065F46}
+.notice-red{background:#FEF2F2;border-color:#FCA5A5;color:#991B1B}
+.notice-gray{background:#F8FAFC;border-color:#CBD5E1;color:#334155}
+
+/* ---------- 애니메이션 ---------- */
+@keyframes pulseHint{
+  0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.85),0 0 0 4px #F97316;transform:scale(1)}
+  50%{box-shadow:0 0 0 12px rgba(249,115,22,0),0 0 0 5px #EA580C;transform:scale(1.02)}
+}
+.hint-active{
+  animation:pulseHint 1.5s infinite;
+  border-color:#EA580C !important;
+  position:relative;z-index:5;
+}
+@keyframes cardInsert{
+  0%{transform:translateY(2.5rem);opacity:.75}
+  50%{transform:translateY(-.6rem);opacity:1}
+  100%{transform:translateY(0);opacity:1}
+}
+.card-animate{animation:cardInsert 1.2s ease-in-out infinite alternate}
+@keyframes scanMove{
+  0%{top:6%} 50%{top:88%} 100%{top:6%}
+}
+.scan-line{
+  position:absolute;left:8%;right:8%;height:3px;border-radius:2px;
+  background:#FBBF24;box-shadow:0 0 12px 2px rgba(251,191,36,.8);
+  animation:scanMove 2.2s ease-in-out infinite;
+}
+@keyframes waveBar{
+  0%,100%{height:.55rem}
+  50%{height:2.4rem}
+}
+.wave{display:flex;align-items:flex-end;justify-content:center;gap:.25rem;height:2.6rem}
+.wave span{width:.35rem;border-radius:1rem;background:#DC2626;animation:waveBar .9s ease-in-out infinite}
+.wave span:nth-child(2){animation-delay:.1s}
+.wave span:nth-child(3){animation-delay:.2s}
+.wave span:nth-child(4){animation-delay:.3s}
+.wave span:nth-child(5){animation-delay:.4s}
+.wave span:nth-child(6){animation-delay:.5s}
+.wave span:nth-child(7){animation-delay:.6s}
+@media (prefers-reduced-motion:reduce){
+  .hint-active,.card-animate,.scan-line,.wave span{animation:none !important}
+}
+
+/* ---------- 슬라이더 ---------- */
+.slider{-webkit-appearance:none;appearance:none;width:100%;height:1.1rem;border-radius:.6rem;background:#CBD5E1;outline:none;margin:.6rem 0}
+.slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:2.1rem;height:2.1rem;border-radius:50%;
+  background:var(--navy);border:4px solid #fff;box-shadow:0 .15rem .4rem rgba(0,0,0,.3);cursor:pointer;
+}
+.slider::-moz-range-thumb{
+  width:2.1rem;height:2.1rem;border-radius:50%;background:var(--navy);border:4px solid #fff;cursor:pointer;
+}
+
+/* ---------- 홈 메뉴 카드 ---------- */
+.hero{
+  background:#fff;border:4px solid var(--navy);border-radius:1.5rem;
+  padding:1.25rem;display:flex;flex-direction:column;gap:.8rem;
+  box-shadow:0 .5rem 0 rgba(30,58,138,.15);
+}
+.menu-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:.6rem;
+  width:100%;text-align:left;cursor:pointer;
+  background:#fff;border:3px solid var(--line);border-radius:1.35rem;
+  box-shadow:0 .4rem 0 var(--line);
+  padding:1.1rem;font:inherit;color:inherit;
+  transition:transform .1s ease, box-shadow .1s ease, filter .15s ease;
+}
+.menu-card:active{transform:translateY(.25rem);box-shadow:0 .08rem 0 var(--line)}
+.menu-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.menu-emoji{font-size:2.7rem;line-height:1}
+.menu-title{font-size:1.22rem;font-weight:900;color:#0F172A;margin-top:.3rem;line-height:1.35;letter-spacing:-.01em}
+.menu-desc{font-size:.92rem;font-weight:600;color:#475569;line-height:1.6;margin-top:.25rem}
+.menu-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  border-top:2px solid #E2E8F0;padding-top:.6rem;margin-top:.2rem;font-weight:900;font-size:.95rem}
+.menu-foot .arrow{font-size:1.35rem}
+.menu-orange{border-color:#FDBA74;background:#FFF7ED;box-shadow:0 .4rem 0 #FDBA74}
+.menu-orange .menu-foot{color:#C2410C;border-color:#FED7AA}
+.menu-green{border-color:#86EFAC;background:#F0FDF4;box-shadow:0 .4rem 0 #86EFAC}
+.menu-green .menu-foot{color:#047857;border-color:#BBF7D0}
+.menu-blue{border-color:#93C5FD;background:#EFF6FF;box-shadow:0 .4rem 0 #93C5FD}
+.menu-blue .menu-foot{color:#1E3A8A;border-color:#BFDBFE}
+.menu-purple{border-color:#D8B4FE;background:#FAF5FF;box-shadow:0 .4rem 0 #D8B4FE}
+.menu-purple .menu-foot{color:#6B21A8;border-color:#E9D5FF}
+.menu-yellow{border-color:#FDE047;background:#FEFCE8;box-shadow:0 .4rem 0 #FDE047}
+.menu-yellow .menu-foot{color:#A16207;border-color:#FEF08A}
+.menu-teal{border-color:#5EEAD4;background:#F0FDFA;box-shadow:0 .4rem 0 #5EEAD4}
+.menu-teal .menu-foot{color:#0F766E;border-color:#99F6E4}
+.menu-rose{border-color:#FDA4AF;background:#FFF1F2;box-shadow:0 .4rem 0 #FDA4AF}
+.menu-rose .menu-foot{color:#BE123C;border-color:#FECDD3}
+.menu-slate{border-color:#94A3B8;background:#F8FAFC;box-shadow:0 .4rem 0 #94A3B8}
+.menu-slate .menu-foot{color:#334155;border-color:#CBD5E1}
+
+/* ---------- 키오스크 ---------- */
+.kiosk-frame{
+  background:#1F2937;border:4px solid #0F172A;border-radius:2rem;
+  padding:.7rem;box-shadow:0 1rem 1.6rem rgba(15,23,42,.25);
+}
+@media (min-width:640px){ .kiosk-frame{padding:1.2rem} }
+.kiosk-head{
+  background:var(--navy);color:#fff;padding:.85rem 1rem;
+  border-radius:1.05rem 1.05rem 0 0;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;
+}
+.kiosk-head-title{font-size:1.1rem;font-weight:900}
+.kiosk-tag{background:rgba(255,255,255,.2);padding:.18rem .55rem;border-radius:.5rem;font-size:.78rem;font-weight:800}
+.kiosk-body{
+  background:#fff;padding:1.05rem;border-radius:0 0 1.05rem 1.05rem;
+  min-height:25rem;display:flex;flex-direction:column;justify-content:space-between;gap:.9rem;
+}
+.kiosk-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.3rem;
+  background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.75rem .4rem;
+  cursor:pointer;text-align:center;box-shadow:0 .3rem 0 var(--line);min-height:8.5rem;
+}
+.kiosk-item:active{transform:translateY(.2rem);box-shadow:0 .05rem 0 var(--line)}
+.kiosk-item .name{font-size:.98rem;font-weight:900;color:#0F172A;line-height:1.3}
+.kiosk-item .price{font-size:1rem;font-weight:900;color:#C2410C}
+.temp-btn{
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  padding:.9rem .5rem;border-radius:1rem;border:4px solid var(--line);background:#fff;
+  font-size:1.1rem;font-weight:900;color:#1E293B;cursor:pointer;
+}
+.temp-btn.on-hot{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D}
+.temp-btn.on-ice{background:#DBEAFE;border-color:#2563EB;color:#1E3A8A}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:#fff;border:1px solid #E2E8F0;border-radius:.8rem;padding:.6rem .75rem}
+.pay-slot{
+  background:linear-gradient(135deg,#1D4ED8,#3730A3);color:#fff;
+  border:4px solid var(--amber);border-radius:1.2rem;
+  padding:1.4rem;width:100%;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+}
+.receipt{
+  background:#FFFBEB;border:4px solid #1F2937;border-radius:1rem;
+  padding:1rem;max-width:16rem;margin:0 auto;box-shadow:0 .4rem .8rem rgba(0,0,0,.15);
+}
+
+/* ---------- 스마트폰 목업 ---------- */
+.phone{
+  max-width:22rem;margin:0 auto;
+  background:#0F172A;border:4px solid #334155;border-radius:2.5rem;
+  padding:.65rem;box-shadow:0 1rem 1.6rem rgba(15,23,42,.3);
+}
+.phone-screen{background:#fff;border-radius:2rem;overflow:hidden;min-height:28rem;display:flex;flex-direction:column}
+.phone-statusbar{display:flex;align-items:center;justify-content:space-between;background:#0F172A;color:#fff;font-size:.7rem;font-weight:800;padding:.35rem .9rem}
+.phone-top{background:#E2E8F0;padding:.75rem .9rem;font-weight:900;font-size:1rem;border-bottom:2px solid #CBD5E1}
+.chat-row{display:flex;align-items:center;gap:.65rem;width:100%;padding:.8rem .9rem;text-align:left;background:none;border:none;border-bottom:2px solid #F1F5F9;cursor:pointer;font:inherit}
+.chat-row.muted{opacity:.6;cursor:default}
+.avatar{width:3rem;height:3rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex:none}
+.chat-bg{background:#BACEE0;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.bubble-you{background:#fff;padding:.65rem .8rem;border-radius:1rem;border-top-left-radius:.2rem;font-size:.92rem;font-weight:700;color:#1E293B;max-width:85%}
+.bubble-me{background:#FDE68A;padding:.65rem .8rem;border-radius:1rem;border-top-right-radius:.2rem;font-size:.85rem;font-weight:900;color:#1E293B}
+.chat-input{background:#fff;border-top:2px solid #CBD5E1;padding:.6rem}
+.chat-input-box{flex:1;background:#F1F5F9;border-radius:999px;padding:.5rem .9rem;color:#94A3B8;font-size:.85rem;font-weight:700}
+.icon-btn{
+  width:2.8rem;height:2.8rem;border-radius:.8rem;border:2px solid #CBD5E1;background:#E2E8F0;
+  font-size:1.3rem;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;
+}
+.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.album-photo{
+  aspect-ratio:1/1;border-radius:.8rem;border:3px solid #E2E8F0;background:#FDF2F8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;cursor:pointer;
+  font-size:1.6rem;padding:.2rem;
+}
+.album-photo.sel{border-color:#FBBF24;background:#FEF3C7}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.quick-btn{
+  background:#334155;color:#CBD5E1;border:2px solid #475569;border-radius:1rem;
+  padding:.9rem .5rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  font-weight:900;font-size:.92rem;cursor:pointer;
+}
+.quick-btn.on{background:#2563EB;border-color:#93C5FD;color:#fff}
+.quick-btn.on-warm{background:#FBBF24;border-color:#fff;color:#1E293B}
+.brightness-filter{transition:filter .2s ease}
+
+/* ---------- 지도 그림 ---------- */
+.map-box{border:3px solid #CBD5E1;border-radius:1.25rem;overflow:hidden;background:#E8F5E9}
+.map-pin-label{font-size:.7rem;font-weight:900}
+
+/* ---------- 택시 ---------- */
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;padding:.5rem 0;border-bottom:2px dashed #E2E8F0;font-weight:800}
+.price-row:last-child{border-bottom:none}
+.car-plate{
+  display:inline-block;background:#fff;color:#0F172A;border:4px solid #0F172A;border-radius:.6rem;
+  padding:.3rem .9rem;font-size:1.5rem;font-weight:900;letter-spacing:.05em;
+}
+.dest-emoji{font-size:2.4rem;line-height:1}
+
+/* ---------- 영상통화 ---------- */
+.call-screen{
+  background:linear-gradient(160deg,#1E293B,#0F172A 60%,#111827);color:#fff;
+  border-radius:1.3rem;padding:1.1rem;min-height:24rem;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;text-align:center;
+}
+.call-avatar{
+  width:7rem;height:7rem;border-radius:50%;background:rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;font-size:3.4rem;
+  border:3px solid rgba(255,255,255,.35);
+}
+.call-avatar.ringing{animation:pulseHint 1.5s infinite}
+.call-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.9rem}
+.call-btn{
+  width:4rem;height:4rem;border-radius:50%;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;
+  background:rgba(255,255,255,.2);color:#fff;font-size:1.5rem;font-weight:900;
+}
+.call-btn .lbl{font-size:.6rem;font-weight:800;letter-spacing:-.02em}
+.call-btn.accept{background:#16A34A;width:5rem;height:5rem;font-size:2rem;border:4px solid #86EFAC}
+.call-btn.end{background:#DC2626;width:5rem;height:5rem;font-size:1.7rem;border:4px solid #FCA5A5}
+.call-btn.on{background:var(--amber);color:#0F172A;border:3px solid #fff}
+.call-video{
+  position:relative;background:#111827;border-radius:1rem;width:100%;
+  min-height:13rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;
+  border:2px solid #334155;overflow:hidden;
+}
+.self-view{
+  position:absolute;right:.5rem;top:.5rem;width:4.6rem;height:6rem;border-radius:.6rem;
+  background:#334155;border:2px solid #E2E8F0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#E2E8F0;gap:.1rem;
+}
+
+/* ---------- 말로 검색 ---------- */
+.search-bar{
+  display:flex;align-items:center;gap:.5rem;background:#fff;
+  border:3px solid #94A3B8;border-radius:999px;padding:.35rem .45rem .35rem .9rem;
+}
+.search-bar .text{flex:1;min-width:0;font-weight:800;font-size:1rem;color:#0F172A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-bar .placeholder{color:#94A3B8;font-weight:700}
+.mic-btn{
+  width:3.1rem;height:3.1rem;border-radius:50%;flex:none;
+  background:#DC2626;color:#fff;border:3px solid #FCA5A5;font-size:1.4rem;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.mic-btn.big{width:6rem;height:6rem;font-size:2.6rem;border-width:6px}
+.mic-btn.listening{animation:pulseHint 1.3s infinite;background:#B91C1C}
+
+/* ---------- QR ---------- */
+.qr-camera{
+  position:relative;background:radial-gradient(circle at 50% 40%,#475569,#0B1220 75%);
+  border-radius:1.2rem;min-height:20rem;border:4px solid #0F172A;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.qr-frame{
+  width:12.5rem;height:12.5rem;border:5px solid #FBBF24;border-radius:1rem;
+  position:relative;box-shadow:0 0 0 60rem rgba(2,6,23,.55);z-index:3;
+}
+.qr-frame::before,.qr-frame::after{
+  content:"";position:absolute;width:1.4rem;height:1.4rem;border:6px solid #FEF08A;border-radius:.3rem;
+}
+.qr-frame::before{left:-5px;top:-5px;border-right:none;border-bottom:none}
+.qr-frame::after{right:-5px;bottom:-5px;border-left:none;border-top:none}
+.qr-code{
+  display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);
+  gap:2px;background:#fff;padding:.35rem;border-radius:.35rem;
+  width:8.5rem;height:8.5rem;position:absolute;z-index:2;
+  box-shadow:0 .3rem .8rem rgba(0,0,0,.5);
+  transition:transform .95s ease, opacity .3s ease;
+}
+.qr-code i{background:#0F172A;border-radius:1px;display:block}
+.qr-code i.off{background:#fff}
+.qr-tilt{transform:translate(3.4rem,-2.6rem) rotate(-9deg) scale(.96)}
+.qr-centered{transform:translate(0,0) rotate(0) scale(1)}
+.camera-hint-bar{
+  position:absolute;left:0;right:0;bottom:0;background:rgba(2,6,23,.75);color:#fff;
+  padding:.55rem .8rem;font-size:.85rem;font-weight:800;text-align:center;z-index:4;
+}
+
+/* ---------- 유튜브 ---------- */
+.yt-wrap{background:#0F172A;border-radius:1.1rem;overflow:hidden;border:3px solid #0F172A}
+.yt-wrap.fullscreen{
+  position:fixed;inset:0;z-index:80;border-radius:0;border:none;
+  display:flex;flex-direction:column;justify-content:center;background:#000;
+}
+.yt-player{
+  position:relative;background:linear-gradient(160deg,#1E293B,#312E81 55%,#0F172A);
+  aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.yt-wrap.fullscreen .yt-player{aspect-ratio:auto;flex:1}
+.yt-scene{display:flex;flex-direction:column;align-items:center;gap:.3rem;color:#E0E7FF;text-align:center;padding:1rem}
+.yt-scene .t1{font-size:1.05rem;font-weight:900}
+.yt-scene .t2{font-size:.78rem;font-weight:700;color:#C7D2FE}
+.yt-big-btn{
+  width:4rem;height:4rem;border-radius:50%;background:rgba(255,255,255,.9);color:#0F172A;
+  border:none;font-size:1.6rem;display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.yt-caption{
+  position:absolute;left:.5rem;right:.5rem;bottom:.5rem;
+  background:rgba(0,0,0,.78);color:#fff;padding:.3rem .55rem;border-radius:.4rem;
+  font-size:.82rem;font-weight:800;text-align:center;line-height:1.4;
+}
+.yt-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem;background:#111827;padding:.5rem .55rem calc(.5rem + env(safe-area-inset-bottom))}
+.yt-btn{
+  background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.25);
+  border-radius:.6rem;padding:.35rem .55rem;font-size:.8rem;font-weight:900;cursor:pointer;min-height:2.4rem;
+  display:inline-flex;align-items:center;gap:.25rem;
+}
+.yt-btn.on{background:#FBBF24;color:#0F172A;border-color:#fff}
+.yt-volume{display:flex;align-items:center;gap:.45rem;flex:1 1 100%;margin:.1rem .1rem 0;padding-right:.2rem}
+.yt-volume input,.yt-volume .slider{flex:1 1 auto;width:auto;margin:0}
+.yt-controls .yt-btn{flex:0 1 auto;justify-content:center;white-space:nowrap;font-size:.8rem;padding:.38rem .5rem}
+.yt-progress{height:.35rem;background:#374151;position:relative}
+.yt-progress span{position:absolute;left:0;top:0;bottom:0;background:#EF4444;width:38%}
+
+/* ---------- 병원 접수 ---------- */
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;max-width:18rem;margin:0 auto}
+.key{
+  background:#fff;border:3px solid #94A3B8;border-radius:.9rem;
+  padding:.75rem 0;font-size:1.45rem;font-weight:900;cursor:pointer;min-height:3.4rem;
+  box-shadow:0 .2rem 0 #94A3B8;
+}
+.key:active{transform:translateY(.15rem);box-shadow:none}
+.key.wide{font-size:.95rem}
+.birth-boxes{display:flex;justify-content:center;gap:.35rem;margin:.8rem 0}
+.birth-box{
+  width:2.3rem;height:3rem;border:3px solid #94A3B8;border-radius:.55rem;background:#F8FAFC;
+  display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:900;color:#0F172A;
+}
+.birth-box.filled{border-color:var(--navy);background:#EFF6FF}
+.dept-card{
+  display:flex;align-items:center;gap:.7rem;text-align:left;width:100%;
+  background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.9rem;cursor:pointer;
+  box-shadow:0 .3rem 0 var(--line);font:inherit;color:inherit;
+}
+.dept-card:active{transform:translateY(.2rem);box-shadow:none}
+.id-card{
+  background:linear-gradient(135deg,#1E3A8A,#2563EB 70%,#3B82F6);
+  color:#fff;border-radius:1.2rem;padding:1.1rem;border:3px solid #172554;
+  box-shadow:0 .5rem 1rem rgba(30,58,138,.25);
+}
+.id-card .id-name{font-size:1.35rem;font-weight:900}
+.id-card .id-row{display:flex;justify-content:space-between;gap:.5rem;font-size:.8rem;font-weight:800;color:#DBEAFE;margin-top:.3rem}
+.barcode{
+  display:flex;align-items:stretch;gap:2px;background:#fff;padding:.45rem;
+  border-radius:.4rem;height:3.4rem;margin-top:.8rem;
+}
+.barcode i{background:#0F172A;flex:1;border-radius:1px}
+.id-card.bright{filter:brightness(1.35) saturate(1.1);box-shadow:0 0 0 4px #FDE68A,0 .5rem 1rem rgba(0,0,0,.3)}
+
+/* ---------- 탭 ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.tab{
+  padding:.7rem .35rem;border-radius:.9rem;border:3px solid var(--line);background:#F1F5F9;
+  color:#334155;font-weight:900;font-size:.82rem;cursor:pointer;min-height:3.2rem;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab.on-red{background:#DC2626;color:#fff;border-color:#991B1B}
+
+/* ---------- 진행 표시 ---------- */
+.steps{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.step-dot{width:.85rem;height:.85rem;border-radius:50%;background:#CBD5E1}
+.step-dot.on{background:var(--orange)}
+.step-dot.done{background:#047857}
+.progress{font-size:.85rem;font-weight:900;color:#C2410C}
+
+/* ---------- 음성 안내 토스트 ---------- */
+#tts-banner{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;
+  background:#0F172A;color:#fff;padding:.65rem .8rem;border-radius:1rem;
+  border:2px solid var(--amber);box-shadow:0 1rem 1.6rem rgba(0,0,0,.35);
+  display:flex;align-items:center;gap:.6rem;width:92%;max-width:32rem;justify-content:space-between;
+}
+#tts-banner .tts-text{display:flex;align-items:center;gap:.45rem;font-size:.9rem;font-weight:900}
+#tts-banner .tts-wave{font-size:1.3rem}
+
+/* ---------- 커스텀 모달 ---------- */
+#custom-modal{
+  position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.65);
+  display:flex;align-items:center;justify-content:center;padding:1rem;
+}
+#custom-modal.hidden{display:none}
+.modal-box{
+  background:#fff;border:4px solid var(--navy);border-radius:1.5rem;
+  width:100%;max-width:26rem;padding:1.35rem;text-align:center;
+  box-shadow:0 1.5rem 2.5rem rgba(0,0,0,.4);
+}
+.modal-icon{font-size:3rem;line-height:1}
+.modal-title{font-size:1.3rem;font-weight:900;color:#0F172A;margin-top:.5rem}
+.modal-desc{font-size:.98rem;font-weight:600;color:#334155;line-height:1.65;margin:.6rem 0 1.1rem}
+
+/* ---------- 체크리스트 ---------- */
+.check-list{list-style:none;padding-left:0;margin:.4rem 0}
+.check-list li{
+  position:relative;padding-left:2rem;font-size:.95rem;font-weight:700;color:#334155;
+  line-height:1.65;margin:.5rem 0;
+}
+.check-list li::before{
+  content:"✔️";position:absolute;left:0;top:.05rem;font-size:1rem;
+}
+.num-list{list-style:none;padding-left:0;counter-reset:num}
+.num-list li{
+  position:relative;padding-left:2.4rem;font-size:.95rem;font-weight:700;color:#334155;
+  line-height:1.65;margin:.55rem 0;counter-increment:num;
+}
+.num-list li::before{
+  content:counter(num);position:absolute;left:0;top:0;
+  width:1.7rem;height:1.7rem;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;
+}
+
+/* ---------- 보조 ---------- */
+.mt-1{margin-top:.3rem}
+
+</style>
+</head>
+<body>
+
+<!-- ===== 상단 고정 바 ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span class="brand" aria-hidden="true">👵 효도 손주</span>
+      <button type="button" class="btn btn-home btn-sm" onclick="goHome()">🏠 처음으로</button>
+      <button type="button" id="btn-back" class="btn btn-back btn-sm hidden" onclick="goBack()">⬅️ 이전으로</button>
+    </div>
+    <div class="fontsize-box" role="group" aria-label="글자 크기 조절">
+      <span class="fontsize-label">글자 크기</span>
+      <button type="button" class="fs-btn on" id="font-normal" onclick="setFontSize(20, this)">보통</button>
+      <button type="button" class="fs-btn" id="font-large" onclick="setFontSize(23, this)">크게</button>
+      <button type="button" class="fs-btn" id="font-xlarge" onclick="setFontSize(26, this)">아주 크게</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 음성 안내 토스트 ===== -->
+<div id="tts-banner" class="hidden" role="status" aria-live="polite">
+  <span class="tts-text"><span class="tts-wave" aria-hidden="true">🔊</span><span>손주가 읽어드리고 있어요...</span></span>
+  <button type="button" class="btn btn-red btn-sm" onclick="stopSpeech()">⏹️ 멈추기</button>
+</div>
+
+<!-- ===== 알림 모달 ===== -->
+<div id="custom-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-icon" id="modal-icon">😊</div>
+    <h3 class="modal-title" id="modal-title">알림</h3>
+    <p class="modal-desc" id="modal-desc"></p>
+    <button type="button" class="btn btn-navy btn-lg btn-block" onclick="closeModal()">확인했습니다 👍</button>
+  </div>
+</div>
+
+<!-- ===== 메인 화면 ===== -->
+<main class="wrap" id="app-container">
+  <!-- 자바스크립트가 화면을 그립니다 -->
+</main>
+
+<script>
+/* ============================================================
+   1. 전역 상태
+   ============================================================ */
+var state = {
+  history: ['home'],
+  currentScreen: 'home',
+  fontSize: 20,
+  kiosk: {
+    type: 'cafe',
+    hintEnabled: true,
+    step: 1,
+    diningOption: '',
+    selectedMenu: null,
+    selectedTemp: '',
+    cart: [],
+    orderNumber: 104
+  },
+  phone: {
+    topic: null,
+    kakaoStep: 1,
+    selectedPhoto: null,
+    previewFontSize: 20,
+    previewBrightness: 80,
+    wifiConnected: false,
+    flashlightOn: false,
+    topBarPulled: false
+  },
+  phishing: {
+    tab: 'tips',
+    quizIndex: 0,
+    answered: false,
+    isCorrect: false
+  },
+  taxi: {
+    step: 1,
+    dest: null,
+    pickup: '우리 집 (현재 위치)'
+  },
+  video: {
+    tab: 'call',
+    callStep: 1,
+    muted: false,
+    camera: 'front',
+    speaker: true,
+    searchStep: 1
+  },
+  qr: {
+    tab: 'qr',
+    step: 1,
+    target: null,
+    aligned: false,
+    detected: false
+  },
+  yt: {
+    full: false,
+    muted: false,
+    captions: true,
+    playing: true,
+    volume: 70
+  },
+  hospital: {
+    tab: 'reception',
+    step: 1,
+    birth: '',
+    dept: null,
+    number: 27
+  },
+  help: {
+    tab: 'app'
+  }
+};
+
+/* ============================================================
+   2. 공통 도우미
+   ============================================================ */
+function esc(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function won(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+}
+
+/* ============================================================
+   3. 음성 안내 (Web Speech API)
+   ============================================================ */
+var ttsSupported = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+
+function speakText(text) {
+  var banner = document.getElementById('tts-banner');
+  if (!ttsSupported) {
+    showModal('음성 안내를 쓸 수 없어요', '지금 사용 중이신 화면에서는 소리로 읽어주기 기능이 지원되지 않아요. 글씨로 천천히 읽어보세요.', '🔇');
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    var utter = new SpeechSynthesisUtterance(String(text));
+    utter.lang = 'ko-KR';
+    utter.rate = 0.85;
+    utter.pitch = 1.02;
+    utter.onstart = function () { if (banner) banner.classList.remove('hidden'); };
+    utter.onend = function () { if (banner) banner.classList.add('hidden'); };
+    utter.onerror = function () { if (banner) banner.classList.add('hidden'); };
+    window.speechSynthesis.speak(utter);
+  } catch (err) {
+    if (banner) banner.classList.add('hidden');
+  }
+}
+
+function stopSpeech() {
+  try {
+    if (ttsSupported) window.speechSynthesis.cancel();
+  } catch (err) { /* 무시 */ }
+  var banner = document.getElementById('tts-banner');
+  if (banner) banner.classList.add('hidden');
+}
+
+function speakBtn(text, label) {
+  var text2 = (label === undefined) ? '🔊 소리로 듣기' : label;
+  return '<button type="button" class="btn btn-green btn-sm" data-speak="' + esc(text) + '">' + text2 + '</button>';
+}
+
+/* 버튼을 누르면 그 버튼의 data-speak 글을 읽어줍니다. */
+document.addEventListener('click', function (event) {
+  var el = event.target.closest ? event.target.closest('[data-speak]') : null;
+  if (el) {
+    event.preventDefault();
+    speakText(el.getAttribute('data-speak'));
+  }
+});
+
+/* ============================================================
+   4. 글자 크기 · 모달 · 화면 전환
+   ============================================================ */
+function setFontSize(size, btnElement) {
+  state.fontSize = size;
+  document.documentElement.style.setProperty('--base-font-size', size + 'px');
+  var buttons = document.querySelectorAll('.fs-btn');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('on');
+  }
+  if (btnElement) btnElement.classList.add('on');
+  try { window.localStorage.setItem('hyodo-font', String(size)); } catch (err) { /* 무시 */ }
+}
+
+function showModal(title, desc, icon) {
+  document.getElementById('modal-icon').textContent = icon || '😊';
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+  document.getElementById('custom-modal').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('custom-modal').classList.add('hidden');
+}
+
+function updateBackButton() {
+  var backBtn = document.getElementById('btn-back');
+  if (!backBtn) return;
+  if (state.currentScreen === 'home') {
+    backBtn.classList.add('hidden');
+  } else {
+    backBtn.classList.remove('hidden');
+  }
+}
+
+function navigateTo(screen) {
+  stopSpeech();
+  if (state.currentScreen !== screen) {
+    state.history.push(screen);
+    state.currentScreen = screen;
+  }
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  stopSpeech();
+  if (state.history.length > 1) {
+    state.history.pop();
+    state.currentScreen = state.history[state.history.length - 1];
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function goHome() {
+  stopSpeech();
+  stopTimers();
+  state.history = ['home'];
+  state.currentScreen = 'home';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* 화면을 다시 그립니다. (스크롤 위치는 유지) */
+function refresh() {
+  render();
+}
+
+/* ============================================================
+   5. 타이머 관리 (화면을 떠나면 정리)
+   ============================================================ */
+var activeTimers = [];
+
+function later(fn, ms) {
+  var id = window.setTimeout(function () {
+    var idx = activeTimers.indexOf(id);
+    if (idx >= 0) activeTimers.splice(idx, 1);
+    fn();
+  }, ms);
+  activeTimers.push(id);
+  return id;
+}
+
+function stopTimers() {
+  for (var i = 0; i < activeTimers.length; i++) {
+    window.clearTimeout(activeTimers[i]);
+  }
+  activeTimers = [];
+}
+
+/* ============================================================
+   6. 렌더링 컨트롤러
+   ============================================================ */
+var lastSignature = '';
+
+function render() {
+  stopTimers();
+  var sig = state.currentScreen + '|' + state.kiosk.step + '|' + state.taxi.step + '|' +
+    state.video.tab + state.video.callStep + '|' + state.video.searchStep + '|' +
+    state.qr.tab + state.qr.step + state.qr.aligned + '|' +
+    state.hospital.tab + state.hospital.step + '|' +
+    state.phishing.tab + state.phishing.quizIndex + state.phishing.answered + '|' +
+    state.phone.topic + state.phone.kakaoStep + '|' + state.help.tab + '|' + state.yt.full;
+  var container = document.getElementById('app-container');
+  var html = '';
+  switch (state.currentScreen) {
+    case 'home': html = renderHome(); break;
+    case 'kiosk-select': html = renderKioskSelect(); break;
+    case 'kiosk-sim': html = renderKioskSim(); break;
+    case 'phone-select': html = renderPhoneSelect(); break;
+    case 'phone-sim': html = renderPhoneSim(); break;
+    case 'phishing': html = renderPhishing(); break;
+    case 'taxi': html = renderTaxi(); break;
+    case 'video': html = renderVideo(); break;
+    case 'qr': html = renderQr(); break;
+    case 'hospital': html = renderHospital(); break;
+    case 'help': html = renderHelp(); break;
+    default: html = renderHome();
+  }
+  container.innerHTML = html;
+  if (sig !== lastSignature) {
+    lastSignature = sig;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  updateBackButton();
+  var wide = window.innerWidth >= 900;
+  if (wide) {
+    document.documentElement.setAttribute('data-wide', '');
+  } else {
+    document.documentElement.removeAttribute('data-wide');
+  }
+}
+
+/* ============================================================
+   7. 시작 (맨 마지막 파일에서 호출)
+   ============================================================ */
+function initApp() {
+  try {
+    var saved = window.localStorage.getItem('hyodo-font');
+    if (saved === '23' || saved === '26' || saved === '20') {
+      state.fontSize = Number(saved);
+      document.documentElement.style.setProperty('--base-font-size', saved + 'px');
+      var map = { '20': 'font-normal', '23': 'font-large', '26': 'font-xlarge' };
+      var target = document.getElementById(map[saved]);
+      var all = document.querySelectorAll('.fs-btn');
+      for (var i = 0; i < all.length; i++) all[i].classList.remove('on');
+      if (target) target.classList.add('on');
+    }
+  } catch (err) { /* 무시 */ }
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth >= 900) {
+      document.documentElement.setAttribute('data-wide', '');
+    } else {
+      document.documentElement.removeAttribute('data-wide');
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeModal();
+  });
+
+  render();
+}
+
+
+/* ============================================================
+   홈 화면
+   ============================================================ */
+function renderHome() {
+  var welcome = '안녕하세요 어르신! 효도 손주 디지털 길잡이입니다. 아래 메뉴 중에서 배우고 싶은 것을 천천히 눌러보세요. 초록색 소리 버튼을 누르면 제가 읽어드려요.';
+
+  return '' +
+    '<section class="hero">' +
+      '<div class="row-between">' +
+        '<div class="grow">' +
+          '<span class="pill pill-amber">👵👴 어르신 맞춤형 디지털 배움터</span>' +
+          '<h1 class="h1 mt-2">안녕하세요 어르신!<br>무엇을 도와드릴까요?</h1>' +
+        '</div>' +
+        speakBtn(welcome) +
+      '</div>' +
+      '<p class="lead">실수해도 괜찮아요! 집에서 편하게 몇 번이고 천천히 연습해 보세요.</p>' +
+      '<div class="notice notice-amber">💡 화면 위쪽에서 <strong>글자 크기</strong>를 바꿀 수 있어요. 잘 안 보이시면 <strong>아주 크게</strong>를 눌러보세요.</div>' +
+    '</section>' +
+
+    '<div class="grid-menu mt-3">' +
+
+      /* 1. 키오스크 */
+      '<button type="button" class="menu-card menu-orange" onclick="startKioskMenu()">' +
+        '<div>' +
+          '<div class="menu-top"><span class="menu-emoji">🍔</span><span class="pill pill-white">인기 연습</span></div>' +
+          '<h2 class="menu-title">1. 무인주문기(키오스크) 연습</h2>' +
+          '<p class="menu-desc">카페에서 커피 시키기, 식당에서 밥 주문하기를 실제 기계처럼 연습해 봐요.</p>' +
+        '</div>' +
+        '<div class="menu-foot"><span>연습 시작하기</span><span class="arrow">👉</span></div>' +
+      '</button>' +
+
+      /* 2. 스마트폰 기초 */
+      '<button type="button" class="menu-card menu-green" onclick="startPhoneMenu()">' +
+        '<div>' +
+          '<div class="menu-top"><span class="menu-emoji">📱</span><span class="pill pill-green">직접 터치</span></div>' +
+          '<h2 class="menu-title">2. 스마트폰 기초 배워보기</h2>' +
+          '<p class="menu-desc">카카오톡 사진 보내기, 글씨 키우기, 와이파이와 손전등 켜기를 직접 눌러 배워요.</p>' +
+        '</div>' +
+        '<div class="menu-foot"><span>배우러 가기</span><span class="arrow">👉</span></div>' +
+      '</button>' +
+
+      /* 3. 전화·문자 & 사기 예방 */
+      '<button type="button" class="menu-card menu-blue" onclick="navigateTo(\'phishing\')">' +
+        '<div>' +
+          '<div class="menu-top"><span class="menu-emoji">☎️</span><span class="pill pill-blue">안전 지킴이</span></div>' +
+          '<h2 class="menu-title">3. 전화·문자 &amp; 사기 예방</h2>' +
+          '<p class="menu-desc">스팸 전화 차단하는 법과 가족·택배를 사칭하는 나쁜 문자를 구별해 봐요.</p>' +
+        '</div>' +
+        '<div class="menu-foot"><span>살펴보기</span><span class="arrow">👉</span></div>' +
+      '</button>' +
+
+      /* 4. 택시 부르기 & 길찾기 */
+      '<button type="button" class="menu-card menu-yellow" onclick="startTaxi()">' +
+        '<div>' +
+          '<div class="menu-top"><span class="menu-emoji">🚕</span><span class="pill pill-amber">새로 추가</span></div>' +
+          '<h2 class="menu-title">4. 택시 부르기 &amp; 길찾기</h2>' +
+          '<p class="menu-desc">집에서 병원·시장 갈 때 택시 부르는 법과 지도로 길 찾는 법을 연습해요.</p>' +
+        '</div>' +
+        '<div class="menu-foot"><span>택시 불러보기</span><span class="arrow">👉</span></div>' +
+      '</button>' +
+
+      /* 5. 영상통화 & 말로 검색 */
+      '<button type="button" class="menu-card menu-teal" onclick="startVideo()">' +
+        '<div>' +
+          '<div class="menu-top"><span class="menu-emoji">📞</span><span class="pill pill-green">새로 추가</span></div>' +
+          '<h2 class="menu-title">5. 영상통화 &amp; 말로 검색</h2>' +
+          '<p class="menu-desc">카카오톡 영상통화 받고 끊는 법, 검색창에 말해서 찾는 법을 배워요.</p>' +
+        '</div>' +
+        '<div class="menu-foot"><span>영상통화 연습</span><span class="arrow">👉</span></div>' +
+      '</button>' +
+
+      /* 6. QR코드 & 유튜브 */
+      '<button type="button" class="menu-card menu-rose" onclick="startQr()">' +
+        '<div>' +
+          '<div class="menu-top"><span class="menu-emoji">📷</span><span class="pill pill-red">새로 추가</span></div>' +
+          '<h2 class="menu-title">6. QR코드 찍기 &amp; 유튜브</h2>' +
+          '<p class="menu-desc">식당 메뉴판·할인권 QR코드 찍는 법과 유튜브 영상을 크게 보는 법을 배워요.</p>' +
+        '</div>' +
+        '<div class="menu-foot"><span>QR 연습하기</span><span class="arrow">👉</span></div>' +
+      '</button>' +
+
+      /* 7. 병원 접수 & 모바일 건강보험증 */
+      '<button type="button" class="menu-card menu-slate" onclick="startHospital()">' +
+        '<div>' +
+          '<div class="menu-top"><span class="menu-emoji">🏥</span><span class="pill pill-gray">새로 추가</span></div>' +
+          '<h2 class="menu-title">7. 병원 접수 &amp; 모바일 건강보험증</h2>' +
+          '<p class="menu-desc">병원 무인접수기 쓰는 법과 휴대폰 건강보험증 보여드리는 법을 배워요.</p>' +
+        '</div>' +
+        '<div class="menu-foot"><span>접수 연습하기</span><span class="arrow">👉</span></div>' +
+      '</button>' +
+
+      /* 8. 도움말 */
+      '<button type="button" class="menu-card menu-purple" onclick="navigateTo(\'help\')">' +
+        '<div>' +
+          '<div class="menu-top"><span class="menu-emoji">🆘</span><span class="pill pill-white">이 앱 사용법</span></div>' +
+          '<h2 class="menu-title">8. 도움말 · 긴급 해결</h2>' +
+          '<p class="menu-desc">이 앱 쓰는 방법과 화면이 까매지거나 소리가 안 날 때 해결법을 알려드려요.</p>' +
+        '</div>' +
+        '<div class="menu-foot"><span>해결책 보기</span><span class="arrow">👉</span></div>' +
+      '</button>' +
+
+    '</div>' +
+
+    '<section class="panel panel-navy mt-3">' +
+      '<div class="row-between">' +
+        '<h2 class="h2">🤔 어떤 메뉴부터 해볼까요?</h2>' +
+        speakBtn('처음이시라면 2번 스마트폰 기초 배워보기부터 시작해 보세요. 화면을 손가락으로 누르는 연습부터 차근차근 할 수 있어요.') +
+      '</div>' +
+      '<p class="body-txt mt-2">처음이시라면 <strong>2번 스마트폰 기초 배워보기</strong>부터 시작해 보세요.<br>하나를 다 하면 <strong>🏠 처음으로</strong>를 눌러 다시 고르시면 됩니다.</p>' +
+    '</section>';
+}
+
+
+/* ============================================================
+   메뉴 1. 무인주문기(키오스크) 연습
+   ============================================================ */
+var kioskMenus = {
+  cafe: [
+    { id: 'c1', name: '아메리카노', price: 2000, icon: '☕', desc: '구수하고 깔끔한 기본 커피', hasTemp: true },
+    { id: 'c2', name: '카페라떼', price: 3000, icon: '🥛', desc: '고소한 우유가 들어간 부드러운 커피', hasTemp: true },
+    { id: 'c3', name: '유자차', price: 3500, icon: '🍋', desc: '달콤하고 향긋한 전통 과일차', hasTemp: true },
+    { id: 'c4', name: '단팥빵', price: 2500, icon: '🥯', desc: '달콤한 팥이 가득 들어간 빵', hasTemp: false }
+  ],
+  food: [
+    { id: 'f1', name: '불고기 버거 세트', price: 6500, icon: '🍔', desc: '달콤짭짤한 불고기 버거와 감자튀김, 음료', hasTemp: false },
+    { id: 'f2', name: '치즈 버거 세트', price: 6000, icon: '🧀', desc: '고소한 치즈가 들어간 햄버거 세트', hasTemp: false },
+    { id: 'f3', name: '옛날 돈가스', price: 8500, icon: '🍛', desc: '바삭하게 튀긴 왕돈가스와 밥', hasTemp: false },
+    { id: 'f4', name: '따뜻한 우동', price: 5500, icon: '🍜', desc: '국물이 시원하고 면발이 쫄깃한 우동', hasTemp: false }
+  ]
+};
+
+function startKioskMenu() {
+  navigateTo('kiosk-select');
+}
+
+function renderKioskSelect() {
+  var speech = '무인주문기 연습입니다. 카페에서 커피 주문하기와 식당에서 식사 주문하기 중에서 연습하고 싶은 곳을 눌러주세요.';
+
+  return '' +
+    '<section class="panel panel-orange">' +
+      '<div class="row-between">' +
+        '<h1 class="h1">🍔 무인주문기(키오스크) 연습</h1>' +
+        speakBtn(speech) +
+      '</div>' +
+      '<p class="lead mt-2">어디에서 주문하는 연습을 해볼까요? 아래에서 하나를 선택해 주세요.</p>' +
+    '</section>' +
+
+    '<div class="grid grid-2 mt-3">' +
+      '<button type="button" class="card card-orange center" onclick="launchKiosk(\'cafe\')">' +
+        '<div class="emoji-xl">☕</div>' +
+        '<h2 class="h2 mt-2">카페에서 커피 주문하기</h2>' +
+        '<p class="body-txt mt-2">아메리카노, 유자차 등을 고르고<br>따뜻한 것 / 차가운 것을 선택해 봐요.</p>' +
+        '<span class="btn btn-orange btn-block mt-3">카페 연습 시작 👉</span>' +
+      '</button>' +
+
+      '<button type="button" class="card card-amber center" onclick="launchKiosk(\'food\')">' +
+        '<div class="emoji-xl">🍔</div>' +
+        '<h2 class="h2 mt-2">식당에서 식사 주문하기</h2>' +
+        '<p class="body-txt mt-2">햄버거 세트나 돈가스를 고르고<br>카드로 결제하는 연습을 해봐요.</p>' +
+        '<span class="btn btn-amber btn-block mt-3">식당 연습 시작 👉</span>' +
+      '</button>' +
+    '</div>' +
+
+    '<div class="notice notice-amber mt-3">💡 화면에 나오는 <strong>주황색으로 반짝이는 버튼</strong>이 다음에 누를 버튼이에요. 천천히 따라 해보세요!</div>';
+}
+
+function launchKiosk(type) {
+  state.kiosk = {
+    type: type,
+    hintEnabled: true,
+    step: 1,
+    diningOption: '',
+    selectedMenu: null,
+    selectedTemp: '',
+    cart: [],
+    orderNumber: Math.floor(Math.random() * 80) + 101
+  };
+  navigateTo('kiosk-sim');
+}
+
+function toggleKioskHint() {
+  state.kiosk.hintEnabled = !state.kiosk.hintEnabled;
+  refresh();
+}
+
+function renderKioskSim() {
+  var k = state.kiosk;
+  var isCafe = (k.type === 'cafe');
+  var shopTitle = isCafe ? '☕ 행복 카페 무인주문기' : '🍔 든든 식당 무인주문기';
+  var guideText = '';
+
+  if (k.step === 1) {
+    guideText = '1단계: 먼저 가게 안에서 드실지, 집으로 가져가실지 선택해 주세요. 매장 식사 또는 포장하기 버튼을 눌러보세요!';
+  } else if (k.step === 2) {
+    guideText = '2단계: 드시고 싶은 메뉴 그림을 손가락으로 한 번 눌러보세요!';
+  } else if (k.step === 3) {
+    guideText = '3단계: 따뜻한 것 또는 차가운 것을 고르고, 아래 장바구니 담기 버튼을 눌러주세요!';
+  } else if (k.step === 4) {
+    guideText = '4단계: 장바구니에 메뉴가 잘 담겼는지 확인하시고, 빨간색 결제하기 버튼을 눌러주세요!';
+  } else if (k.step === 5) {
+    guideText = '5단계: 화면 가운데 신용카드 그림을 눌러서 카드를 꽂아주세요!';
+  } else {
+    guideText = '참 잘하셨어요 어르신! 주문이 모두 끝났습니다. 아래 주문번호표를 확인해 보세요!';
+  }
+
+  function hintClass(targetStep) {
+    return (k.hintEnabled && k.step === targetStep) ? 'hint-active' : '';
+  }
+
+  var dots = '';
+  for (var i = 1; i <= 6; i++) {
+    var cls = 'step-dot';
+    if (k.step > i) cls += ' done';
+    if (k.step === i) cls += ' on';
+    dots += '<span class="' + cls + '"></span>';
+  }
+
+  return '' +
+    '<div class="row-between">' +
+      '<div class="steps" aria-hidden="true">' + dots + '</div>' +
+      '<span class="pill pill-orange">' + Math.min(k.step, 6) + ' / 6 단계</span>' +
+    '</div>' +
+
+    '<div class="panel card-flat mt-2">' +
+      '<div class="row-between">' +
+        '<span class="strong">💡 반짝임 도움말(힌트)</span>' +
+        '<div class="row">' +
+          speakBtn(guideText, '🔊 안내 듣기') +
+          '<button type="button" class="btn btn-sm ' + (k.hintEnabled ? 'btn-orange' : 'btn-gray') + '" onclick="toggleKioskHint()">' +
+            (k.hintEnabled ? '힌트 켜짐 (ON)' : '힌트 꺼짐 (OFF)') +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="guide mt-2">' +
+      '<span class="guide-emoji">🧑‍🦱</span>' +
+      '<div>' +
+        '<span class="guide-label">손주의 친절한 안내</span>' +
+        '<p class="guide-text">' + guideText + '</p>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="kiosk-frame mt-3">' +
+      '<div class="kiosk-head">' +
+        '<span class="kiosk-head-title">' + shopTitle + '</span>' +
+        '<span class="kiosk-tag">' + (k.diningOption ? ('선택: ' + k.diningOption) : '주문 진행 중') + '</span>' +
+      '</div>' +
+      '<div class="kiosk-body">' + renderKioskInnerContent(k, hintClass) + '</div>' +
+    '</div>';
+}
+
+function renderKioskInnerContent(k, hintClass) {
+  var total;
+
+  /* 1단계: 매장 / 포장 */
+  if (k.step === 1) {
+    return '' +
+      '<div class="center" style="margin:auto 0;">' +
+        '<h3 class="h2">어디서 드시겠습니까?</h3>' +
+        '<p class="lead mt-2">원하시는 버튼을 눌러주세요</p>' +
+        '<div class="grid grid-2 mt-3" style="max-width:34rem;margin-left:auto;margin-right:auto;">' +
+          '<button type="button" class="card card-blue center ' + hintClass(1) + '" onclick="selectKioskDining(\'매장 식사\')">' +
+            '<div class="emoji-xl">🪑</div>' +
+            '<div class="h2 mt-2">매장 식사</div>' +
+            '<div class="small mt-2">(가게 안에서 먹고 갈게요)</div>' +
+          '</button>' +
+          '<button type="button" class="card card-green center ' + hintClass(1) + '" onclick="selectKioskDining(\'포장하기\')">' +
+            '<div class="emoji-xl">🛍️</div>' +
+            '<div class="h2 mt-2">포장하기</div>' +
+            '<div class="small mt-2">(집으로 싸서 가져갈게요)</div>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* 2단계: 메뉴 선택 */
+  if (k.step === 2) {
+    var items = kioskMenus[k.type];
+    var cards = '';
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      cards +=
+        '<button type="button" class="kiosk-item ' + hintClass(2) + '" onclick="selectKioskItem(\'' + item.id + '\')">' +
+          '<span class="emoji-lg">' + item.icon + '</span>' +
+          '<span class="name">' + item.name + '</span>' +
+          '<span class="price">' + won(item.price) + '</span>' +
+        '</button>';
+    }
+    return '' +
+      '<div>' +
+        '<h3 class="h3" style="border-bottom:2px solid #E2E8F0;padding-bottom:.4rem;margin-bottom:.8rem;">원하시는 메뉴를 눌러주세요</h3>' +
+        '<div class="grid grid-2-tight">' + cards + '</div>' +
+      '</div>';
+  }
+
+  /* 3단계: 온도 선택 */
+  if (k.step === 3 && k.selectedMenu) {
+    var hot = (k.selectedTemp === '따뜻한 것 (HOT)');
+    var ice = (k.selectedTemp === '차가운 것 (ICE)');
+    return '' +
+      '<div class="center" style="margin:auto 0;">' +
+        '<div class="emoji-xl">' + k.selectedMenu.icon + '</div>' +
+        '<h3 class="h2 mt-2">' + k.selectedMenu.name + '</h3>' +
+        '<p class="lead">온도를 선택해 주세요</p>' +
+        '<div class="grid grid-2-tight mt-3" style="max-width:22rem;margin-left:auto;margin-right:auto;">' +
+          '<button type="button" class="temp-btn ' + (hot ? 'on-hot ' : '') + hintClass(3) + '" onclick="selectKioskTemp(\'따뜻한 것 (HOT)\')">' +
+            '<span class="emoji-lg">🔥</span><span>따뜻한 것</span>' +
+          '</button>' +
+          '<button type="button" class="temp-btn ' + (ice ? 'on-ice ' : '') + hintClass(3) + '" onclick="selectKioskTemp(\'차가운 것 (ICE)\')">' +
+            '<span class="emoji-lg">🧊</span><span>차가운 것</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="row mt-3" style="max-width:22rem;margin-left:auto;margin-right:auto;">' +
+          '<button type="button" class="btn btn-gray grow" onclick="state.kiosk.step = 2; refresh();">취소</button>' +
+          '<button type="button" class="btn btn-orange grow ' + (k.selectedTemp ? hintClass(3) : '') + '" onclick="confirmKioskOption()">장바구니 담기 ✔️</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* 4단계: 장바구니 */
+  if (k.step === 4) {
+    total = k.cart.reduce(function (sum, c) { return sum + c.price; }, 0);
+    var rows = '';
+    for (var j = 0; j < k.cart.length; j++) {
+      var c = k.cart[j];
+      rows +=
+        '<div class="cart-row">' +
+          '<div>' +
+            '<div class="strong">' + c.icon + ' ' + c.name + '</div>' +
+            (c.temp ? '<div class="small" style="color:#1D4ED8;">옵션: ' + c.temp + '</div>' : '') +
+          '</div>' +
+          '<div class="strong">' + won(c.price) + '</div>' +
+        '</div>';
+    }
+    return '' +
+      '<div>' +
+        '<h3 class="h3">🛒 선택하신 주문 내역</h3>' +
+        '<div class="stack-sm mt-2">' + rows + '</div>' +
+        '<button type="button" class="btn btn-gray btn-block mt-2" onclick="state.kiosk.step = 2; refresh();">➕ 다른 메뉴 더 고르기</button>' +
+      '</div>' +
+      '<div style="border-top:4px solid #E2E8F0;padding-top:.9rem;">' +
+        '<div class="row-between">' +
+          '<div>' +
+            '<span class="small">총 결제하실 금액</span>' +
+            '<div class="big-price">' + won(total) + '</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-red btn-lg ' + hintClass(4) + '" onclick="state.kiosk.step = 5; refresh();">💳 결제하기</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* 5단계: 카드 결제 */
+  if (k.step === 5) {
+    total = k.cart.reduce(function (sum, c) { return sum + c.price; }, 0);
+    return '' +
+      '<div class="center" style="margin:auto 0;">' +
+        '<h3 class="h2">💳 신용카드를 넣어주세요</h3>' +
+        '<p class="body-txt mt-2">결제 금액: <span class="big-price">' + won(total) + '</span></p>' +
+        '<div class="panel panel-soft-gray mt-3" style="max-width:24rem;margin-left:auto;margin-right:auto;">' +
+          '<div class="pill pill-navy">⬇️ 아래 카드 투입구를 눌러주세요 ⬇️</div>' +
+          '<button type="button" class="pay-slot mt-2 ' + hintClass(5) + '" onclick="completeKioskPayment()">' +
+            '<span class="emoji-xl card-animate">💳</span>' +
+            '<span class="h2" style="color:#fff;">신용카드 꽂기 (터치)</span>' +
+            '<span class="small" style="color:#DBEAFE;">IC칩이 앞을 향하게 꽂는 연습이에요</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* 6단계: 완료 */
+  if (k.step === 6) {
+    return '' +
+      '<div class="center" style="margin:auto 0;">' +
+        '<div class="emoji-xl">🎉</div>' +
+        '<h3 class="h2" style="color:#047857;">참 잘하셨어요 어르신!</h3>' +
+        '<p class="body-txt mt-2">주문이 성공적으로 끝났습니다.<br>카드를 꼭 챙겨주세요!</p>' +
+        '<div class="receipt mt-3">' +
+          '<div class="small" style="border-bottom:2px dashed #94A3B8;padding-bottom:.4rem;margin-bottom:.5rem;">[주문 번호표 / 영수증]</div>' +
+          '<div class="strong">대기 번호</div>' +
+          '<div style="font-size:3rem;font-weight:900;line-height:1.1;margin:.2rem 0;">' + k.orderNumber + '번</div>' +
+          '<div class="small" style="border-top:2px dashed #94A3B8;padding-top:.4rem;margin-top:.5rem;">전광판에 <strong>' + k.orderNumber + '번</strong>이 뜨면<br>음식을 받아가세요!</div>' +
+        '</div>' +
+        '<div class="row mt-3" style="justify-content:center;">' +
+          '<button type="button" class="btn btn-orange" onclick="launchKiosk(\'' + k.type + '\')">🔄 한 번 더 연습하기</button>' +
+          '<button type="button" class="btn btn-navy" onclick="goHome()">🏠 처음으로 돌아가기</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  return '';
+}
+
+function selectKioskDining(option) {
+  state.kiosk.diningOption = option;
+  state.kiosk.step = 2;
+  refresh();
+}
+
+function selectKioskItem(itemId) {
+  var list = kioskMenus[state.kiosk.type];
+  var item = null;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id === itemId) item = list[i];
+  }
+  if (!item) return;
+  state.kiosk.selectedMenu = item;
+  state.kiosk.selectedTemp = '';
+  if (item.hasTemp) {
+    state.kiosk.step = 3;
+  } else {
+    state.kiosk.cart.push({ id: item.id, name: item.name, price: item.price, icon: item.icon, temp: '' });
+    state.kiosk.step = 4;
+  }
+  refresh();
+}
+
+function selectKioskTemp(temp) {
+  state.kiosk.selectedTemp = temp;
+  refresh();
+}
+
+function confirmKioskOption() {
+  if (!state.kiosk.selectedTemp) {
+    showModal('잠깐만요 어르신!', '먼저 "따뜻한 것" 또는 "차가운 것" 버튼 중 하나를 눌러주세요.', '☝️');
+    return;
+  }
+  var m = state.kiosk.selectedMenu;
+  state.kiosk.cart.push({ id: m.id, name: m.name, price: m.price, icon: m.icon, temp: state.kiosk.selectedTemp });
+  state.kiosk.step = 4;
+  refresh();
+}
+
+function completeKioskPayment() {
+  state.kiosk.step = 6;
+  speakText('참 잘하셨어요 어르신! 결제가 끝나서 주문번호표가 나왔습니다. 번호표를 꼭 챙겨주세요.');
+  refresh();
+}
+
+
+/* ============================================================
+   메뉴 2. 스마트폰 기초 배워보기
+   ============================================================ */
+function startPhoneMenu() {
+  navigateTo('phone-select');
+}
+
+function renderPhoneSelect() {
+  var speech = '스마트폰 기초 배워보기입니다. 카카오톡으로 사진 보내기, 글자 크기와 화면 밝기 조절하기, 와이파이와 손전등 켜기 중에서 배우고 싶은 것을 눌러보세요.';
+
+  return '' +
+    '<section class="panel panel-green">' +
+      '<div class="row-between">' +
+        '<h1 class="h1">📱 스마트폰 기초 배워보기</h1>' +
+        speakBtn(speech) +
+      '</div>' +
+      '<p class="lead mt-2">실제 스마트폰 화면처럼 직접 눌러보면서 단계별로 배워요!</p>' +
+    '</section>' +
+
+    '<div class="stack mt-3">' +
+
+      '<button type="button" class="card card-amber" onclick="startPhoneTutorial(\'kakao\')">' +
+        '<div class="row-between">' +
+          '<div class="row-top">' +
+            '<span class="emoji-lg">💬</span>' +
+            '<div>' +
+              '<span class="pill pill-amber">1단계 ~ 5단계 실습</span>' +
+              '<h2 class="h3 mt-2">카카오톡으로 사진 보내기</h2>' +
+              '<p class="small mt-2">가족에게 내가 찍은 꽃 사진, 손주 사진을 보내봐요.</p>' +
+            '</div>' +
+          '</div>' +
+          '<span class="emoji-lg">👉</span>' +
+        '</div>' +
+      '</button>' +
+
+      '<button type="button" class="card card-blue" onclick="startPhoneTutorial(\'display\')">' +
+        '<div class="row-between">' +
+          '<div class="row-top">' +
+            '<span class="emoji-lg">🔍</span>' +
+            '<div>' +
+              '<span class="pill pill-blue">직접 조절 체험</span>' +
+              '<h2 class="h3 mt-2">글자 크기 키우기 &amp; 화면 밝기 조절</h2>' +
+              '<p class="small mt-2">침침한 화면을 환하고 큰 글씨로 바꾸는 연습을 해봐요.</p>' +
+            '</div>' +
+          '</div>' +
+          '<span class="emoji-lg">👉</span>' +
+        '</div>' +
+      '</button>' +
+
+      '<button type="button" class="card card-green" onclick="startPhoneTutorial(\'wifi\')">' +
+        '<div class="row-between">' +
+          '<div class="row-top">' +
+            '<span class="emoji-lg">📶</span>' +
+            '<div>' +
+              '<span class="pill pill-green">상단바 실습</span>' +
+              '<h2 class="h3 mt-2">와이파이(Wi-Fi) 연결 &amp; 손전등 켜기</h2>' +
+              '<p class="small mt-2">데이터 요금 아끼는 와이파이와 어두울 때 쓰는 손전등을 켜봐요.</p>' +
+            '</div>' +
+          '</div>' +
+          '<span class="emoji-lg">👉</span>' +
+        '</div>' +
+      '</button>' +
+
+    '</div>';
+}
+
+function startPhoneTutorial(topic) {
+  state.phone.topic = topic;
+  state.phone.kakaoStep = 1;
+  state.phone.selectedPhoto = null;
+  state.phone.topBarPulled = false;
+  navigateTo('phone-sim');
+}
+
+function renderPhoneSim() {
+  var topic = state.phone.topic;
+  if (topic === 'kakao') return renderPhoneKakao();
+  if (topic === 'display') return renderPhoneDisplay();
+  if (topic === 'wifi') return renderPhoneWifi();
+  return '';
+}
+
+/* ---------- 2-1. 카카오톡 사진 보내기 ---------- */
+function renderPhoneKakao() {
+  var step = state.phone.kakaoStep;
+  var p = state.phone;
+  var guides = {
+    1: '1단계: 먼저 사진을 보낼 가족 채팅방을 눌러주세요. 사랑하는 딸 💕 채팅방을 터치해 보세요!',
+    2: '2단계: 글자 입력칸 왼쪽에 있는 더하기 모양 버튼을 눌러주세요!',
+    3: '3단계: 아래에 나온 메뉴 중에서 초록색 그림 모양의 앨범 버튼을 눌러주세요!',
+    4: '4단계: 보내고 싶은 사진, 예쁜 꽃 사진을 한 번 눌러 선택해 주세요!',
+    5: '5단계: 오른쪽 위에 있는 노란색 전송 버튼을 누르면 사진이 날아갑니다!',
+    6: '참 잘하셨어요 어르신! 딸에게 예쁜 꽃 사진이 성공적으로 보내졌습니다!'
+  };
+  var stepText = Math.min(step, 5);
+
+  var inner = '';
+
+  if (step === 1) {
+    inner =
+      '<div>' +
+        '<div class="phone-top">카카오톡 채팅</div>' +
+        '<button type="button" class="chat-row hint-active" onclick="state.phone.kakaoStep = 2; refresh();">' +
+          '<span class="avatar" style="background:#FBCFE8;">👩</span>' +
+          '<span class="grow">' +
+            '<span class="strong" style="display:block;">사랑하는 딸 💕</span>' +
+            '<span class="small">엄마 오늘 날씨 정말 좋죠?</span>' +
+          '</span>' +
+        '</button>' +
+        '<div class="chat-row muted">' +
+          '<span class="avatar" style="background:#BFDBFE;">👨</span>' +
+          '<span class="grow">' +
+            '<span class="strong" style="display:block;">듬직한 아들</span>' +
+            '<span class="small">주말에 찾아뵐게요~</span>' +
+          '</span>' +
+        '</div>' +
+        '<div class="chat-row muted">' +
+          '<span class="avatar" style="background:#BBF7D0;">👧</span>' +
+          '<span class="grow">' +
+            '<span class="strong" style="display:block;">손녀 지우</span>' +
+            '<span class="small">할머니 보고 싶어요!</span>' +
+          '</span>' +
+        '</div>' +
+      '</div>';
+  } else {
+    var albumOpen = (step === 4 || step === 5);
+
+    inner =
+      '<div class="chat-bg">' +
+        '<div style="background:#A9BDCE;padding:.6rem .8rem;font-weight:900;display:flex;align-items:center;gap:.4rem;">' +
+          '<span>⬅️</span><span>사랑하는 딸 💕</span>' +
+        '</div>' +
+
+        '<div style="padding:.8rem;display:flex;flex-direction:column;gap:.6rem;flex:1;">' +
+          '<div class="row-top">' +
+            '<span class="emoji-lg">👩</span>' +
+            '<div class="bubble-you">엄마~ 산책길에 예쁜 꽃 보이면 사진 찍어서 보내주세요! 😊</div>' +
+          '</div>' +
+          (step === 6 ?
+            '<div style="align-self:flex-end;text-align:right;">' +
+              '<div class="bubble-me">' +
+                '<div class="emoji-xl">🌸</div>' +
+                '<div class="small" style="color:#78350F;">예쁜 봄꽃 사진</div>' +
+              '</div>' +
+              '<div class="small mt-1">방금 보냄 ✔️</div>' +
+            '</div>'
+            : '') +
+        '</div>' +
+
+        (albumOpen ?
+          '<div style="background:#fff;padding:.7rem;border-radius:1.2rem 1.2rem 0 0;border-top:4px solid #CBD5E1;">' +
+            '<div class="row-between" style="margin-bottom:.5rem;">' +
+              '<span class="strong">내 사진첩 (앨범)</span>' +
+              '<button type="button" class="btn btn-sm ' + (p.selectedPhoto ? 'btn-amber' : 'btn-gray') + ' ' + (step === 5 ? 'hint-active' : '') + '" ' +
+                'onclick="sendKakaoPhoto()">전송 (1)</button>' +
+            '</div>' +
+            '<div class="album-grid">' +
+              '<button type="button" class="album-photo ' + (p.selectedPhoto === 'flower' ? 'sel' : '') + ' ' + (step === 4 ? 'hint-active' : '') + '" ' +
+                'onclick="state.phone.selectedPhoto = \'flower\'; state.phone.kakaoStep = 5; refresh();">' +
+                '<span>🌸</span><span class="small">꽃 사진</span>' +
+              '</button>' +
+              '<div class="album-photo" style="opacity:.65;background:#ECFDF5;"><span>🌳</span><span class="small">공원</span></div>' +
+              '<div class="album-photo" style="opacity:.65;background:#FFFBEB;"><span>🐶</span><span class="small">강아지</span></div>' +
+            '</div>' +
+          '</div>'
+          :
+          '<div class="chat-input">' +
+            '<div class="row">' +
+              '<button type="button" class="icon-btn ' + (step === 2 ? 'hint-active' : '') + '" onclick="if(state.phone.kakaoStep === 2){ state.phone.kakaoStep = 3; refresh(); }">➕</button>' +
+              '<div class="chat-input-box">메시지 입력...</div>' +
+            '</div>' +
+            (step === 3 ?
+              '<div class="grid" style="grid-template-columns:repeat(3,1fr);gap:.5rem;padding-top:.6rem;">' +
+                '<button type="button" class="album-photo hint-active" style="background:#ECFDF5;border-color:#10B981;" onclick="state.phone.kakaoStep = 4; refresh();">' +
+                  '<span style="width:2.2rem;height:2.2rem;border-radius:50%;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;">🖼️</span>' +
+                  '<span class="small">앨범</span>' +
+                '</button>' +
+                '<div class="album-photo" style="opacity:.6;border:none;">' +
+                  '<span style="width:2.2rem;height:2.2rem;border-radius:50%;background:#3B82F6;color:#fff;display:flex;align-items:center;justify-content:center;">📷</span>' +
+                  '<span class="small">카메라</span>' +
+                '</div>' +
+                '<div class="album-photo" style="opacity:.6;border:none;">' +
+                  '<span style="width:2.2rem;height:2.2rem;border-radius:50%;background:#F59E0B;color:#fff;display:flex;align-items:center;justify-content:center;">🎁</span>' +
+                  '<span class="small">선물하기</span>' +
+                '</div>' +
+              '</div>'
+              : '') +
+          '</div>') +
+      '</div>';
+  }
+
+  return '' +
+    '<div class="panel panel-amber">' +
+      '<div class="row-between">' +
+        '<span class="pill pill-amber">카카오톡 사진 보내기 (' + stepText + '/5단계)</span>' +
+        speakBtn(guides[step]) +
+      '</div>' +
+      '<p class="guide-text">' + guides[step] + '</p>' +
+    '</div>' +
+
+    '<div class="phone mt-3">' +
+      '<div class="phone-screen">' + inner + '</div>' +
+    '</div>' +
+
+    (step === 6 ?
+      '<div class="row mt-3" style="justify-content:center;">' +
+        '<button type="button" class="btn btn-green" onclick="startPhoneTutorial(\'kakao\')">🔄 다시 연습하기</button>' +
+        '<button type="button" class="btn btn-navy" onclick="goBack()">📱 다른 스마트폰 기능 배우기</button>' +
+      '</div>'
+      : '');
+}
+
+function sendKakaoPhoto() {
+  if (!state.phone.selectedPhoto) {
+    showModal('사진을 먼저 눌러주세요', '아래 꽃 사진을 한 번 터치한 다음 전송을 눌러주세요.', '🌸');
+    return;
+  }
+  state.phone.kakaoStep = 6;
+  speakText('참 잘하셨어요 어르신! 사진이 딸에게 보내졌습니다.');
+  refresh();
+}
+
+/* ---------- 2-2. 글자 크기 & 밝기 조절 ---------- */
+function renderPhoneDisplay() {
+  var p = state.phone;
+  var speech = '스마트폰 글자가 작아서 침침할 때와 화면이 어두울 때 조절하는 연습입니다. 아래 파란색 동그라미를 손가락으로 좌우로 움직여 보세요.';
+
+  return '' +
+    '<div class="panel panel-blue">' +
+      '<div class="row-between">' +
+        '<h2 class="h2">🔍 글자 크기 &amp; 화면 밝기 조절</h2>' +
+        speakBtn(speech) +
+      '</div>' +
+      '<p class="lead mt-2">파란색 동그라미 손잡이를 오른쪽으로 밀면 글씨가 커지고 화면이 밝아집니다!</p>' +
+    '</div>' +
+
+    '<div class="grid grid-2 mt-3">' +
+      '<div class="stack">' +
+        '<div class="panel">' +
+          '<label class="h3" for="font-slider">1. 글자 크기: <span id="preview-value" style="color:#1D4ED8;">' + p.previewFontSize + 'px</span></label>' +
+          '<p class="small mt-2">오른쪽으로 밀수록 글씨가 큼직해져요</p>' +
+          '<input type="range" id="font-slider" class="slider" min="16" max="32" value="' + p.previewFontSize + '" oninput="updatePreviewFont(this.value)">' +
+          '<div class="row-between small"><span>작게</span><span>보통</span><span>아주 크게</span></div>' +
+        '</div>' +
+        '<div class="panel">' +
+          '<label class="h3" for="bright-slider">2. 화면 밝기: <span id="bright-value" style="color:#B45309;">' + p.previewBrightness + '%</span></label>' +
+          '<p class="small mt-2">낮에 밖에서 안 보일 땐 밝기를 높여주세요</p>' +
+          '<input type="range" id="bright-slider" class="slider" min="30" max="100" value="' + p.previewBrightness + '" oninput="updatePreviewBright(this.value)">' +
+          '<div class="row-between small"><span>어둡게</span><span>중간</span><span>아주 밝게 ☀️</span></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="phone">' +
+        '<div class="phone-screen">' +
+          '<div class="phone-top">내 스마트폰 화면</div>' +
+          '<div id="preview-screen" class="brightness-filter" style="filter:brightness(' + p.previewBrightness + '%);padding:1rem;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;background:#fff;">' +
+            '<div>' +
+              '<span class="pill pill-blue">미리보기</span>' +
+              '<p id="preview-text" style="font-size:' + p.previewFontSize + 'px;line-height:1.5;font-weight:800;color:#0F172A;margin-top:.6rem;">어르신, 오늘도 건강하고 행복한 하루 보내세요! 글씨가 잘 보이시나요?</p>' +
+            '</div>' +
+            '<div class="notice notice-amber">💡 실제 스마트폰에서는 <strong>[설정] → [디스플레이]</strong>에서 똑같이 조절할 수 있어요!</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+
+function updatePreviewFont(value) {
+  var size = Number(value);
+  state.phone.previewFontSize = size;
+  var valueEl = document.getElementById('preview-value');
+  var textEl = document.getElementById('preview-text');
+  if (valueEl) valueEl.textContent = size + 'px';
+  if (textEl) textEl.style.fontSize = size + 'px';
+}
+
+function updatePreviewBright(value) {
+  var bright = Number(value);
+  state.phone.previewBrightness = bright;
+  var valueEl = document.getElementById('bright-value');
+  var screenEl = document.getElementById('preview-screen');
+  if (valueEl) valueEl.textContent = bright + '%';
+  if (screenEl) screenEl.style.filter = 'brightness(' + bright + '%)';
+}
+
+/* ---------- 2-3. 와이파이 & 손전등 ---------- */
+function renderPhoneWifi() {
+  var p = state.phone;
+  var speech = '와이파이와 손전등 켜기 연습입니다. 스마트폰 화면 맨 위를 아래로 쓸어내린 뒤, 와이파이 버튼과 손전등 버튼을 직접 눌러보세요.';
+
+  var guideText = !p.topBarPulled
+    ? '1단계: 아래 스마트폰 화면 맨 위의 상단바 내리기 버튼을 눌러보세요!'
+    : '2단계: 이제 와이파이 버튼과 손전등 버튼을 각각 눌러서 켜보세요!';
+
+  var screenInner = '';
+
+  if (!p.topBarPulled) {
+    screenInner =
+      '<div class="phone-statusbar"><span>오전 10:20</span><span>🔋 95%</span></div>' +
+      '<div style="padding:1rem;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1rem;">' +
+        '<p class="body-txt">스마트폰 화면 맨 위에서<br>손가락으로 아래로 쓸어내리면<br>빠른 설정창이 열립니다.</p>' +
+        '<button type="button" class="btn btn-navy btn-lg hint-active" onclick="state.phone.topBarPulled = true; refresh();">⬇️ 상단바 아래로 내리기</button>' +
+      '</div>';
+  } else {
+    screenInner =
+      '<div style="background:#0F172A;color:#fff;padding:1rem;border-radius:0 0 1.5rem 1.5rem;">' +
+        '<div class="small center" style="color:#CBD5E1;margin-bottom:.7rem;">빠른 설정 메뉴</div>' +
+        '<div class="quick-grid">' +
+          '<button type="button" class="quick-btn ' + (p.wifiConnected ? 'on' : '') + '" onclick="state.phone.wifiConnected = !state.phone.wifiConnected; refresh();">' +
+            '<span class="emoji-lg">📶</span>' +
+            '<span>와이파이</span>' +
+            '<span class="small" style="color:' + (p.wifiConnected ? '#DBEAFE' : '#CBD5E1') + ';">' + (p.wifiConnected ? '켜짐 (연결됨)' : '꺼짐 (누르세요)') + '</span>' +
+          '</button>' +
+          '<button type="button" class="quick-btn ' + (p.flashlightOn ? 'on-warm' : '') + '" onclick="state.phone.flashlightOn = !state.phone.flashlightOn; refresh();">' +
+            '<span class="emoji-lg">🔦</span>' +
+            '<span>손전등</span>' +
+            '<span class="small" style="color:' + (p.flashlightOn ? '#0F172A' : '#CBD5E1') + ';">' + (p.flashlightOn ? '켜짐 (환해요!)' : '꺼짐 (누르세요)') + '</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div style="padding:1rem;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6rem;background:' + (p.flashlightOn ? '#FEF3C7' : '#E2E8F0') + ';">' +
+        (p.flashlightOn ? '<div class="emoji-xl">💡</div><div class="h3">환하게 불이 켜졌어요!</div>' : '') +
+        (p.wifiConnected ? '<div class="notice notice-blue">✅ 와이파이가 연결되어 데이터 요금이 나가지 않아요!</div>' : '') +
+        (!p.wifiConnected && !p.flashlightOn ? '<p class="body-txt">위의 <strong>와이파이</strong>와 <strong>손전등</strong> 아이콘을 한 번씩 눌러보세요!</p>' : '') +
+      '</div>';
+  }
+
+  return '' +
+    '<div class="panel panel-green">' +
+      '<div class="row-between">' +
+        '<h2 class="h2">📶 와이파이 &amp; 손전등 켜기</h2>' +
+        speakBtn(speech) +
+      '</div>' +
+      '<p class="guide-text">' + guideText + '</p>' +
+    '</div>' +
+
+    '<div class="phone mt-3">' +
+      '<div class="phone-screen">' + screenInner + '</div>' +
+    '</div>' +
+
+    '<div class="notice notice-green mt-3">💡 실제 스마트폰에서는 화면 맨 위를 손가락으로 쓱 내리면 같은 버튼들이 나옵니다.</div>';
+}
+
+
+/* ============================================================
+   메뉴 3. 전화·문자 & 사기 예방
+   ============================================================ */
+var phishingQuizzes = [
+  {
+    sender: '010-XXXX-XXXX (국외발신)',
+    message: '[국외발신] 고객님 택배 주소지가 불일치하여 반송 예정입니다. 주소 확인하기 👉 http://bit.ly/xxxx',
+    isSafe: false,
+    explanation: '절대 누르시면 안 됩니다! 택배 회사는 인터넷 주소(파란 글씨 링크)를 눌러서 주소를 다시 적으라고 문자를 보내지 않습니다. 이런 문자는 바로 지워주세요!'
+  },
+  {
+    sender: '010-XXXX-XXXX (모르는 번호)',
+    message: '엄마 나 핸드폰 액정이 깨져서 수리 맡겼어. 급하게 송금할 데가 있는데 이 번호로 카톡 친구 추가하고 신분증 사진 좀 찍어서 보내줘.',
+    isSafe: false,
+    explanation: '100퍼센트 가족을 사칭한 사기입니다! 자녀가 핸드폰이 고장 났다며 신분증이나 돈을 요구할 때는 절대 보내지 마시고, 원래 알고 있던 자녀 전화번호로 직접 전화해서 목소리를 확인하세요!'
+  },
+  {
+    sender: '1588-XXXX (국민건강보험공단)',
+    message: '[국민건강보험] 어르신 올해 국가건강검진 대상자이십니다. 가까운 병원에 신분증을 지참하여 방문해 주세요. (인터넷 링크 없음)',
+    isSafe: true,
+    explanation: '안전한 안내 문자입니다! 인터넷 주소를 누르라고 하지 않고, 신분증을 가지고 병원에 방문하라는 정상적인 안내 문자입니다.'
+  },
+  {
+    sender: '070-XXXX-XXXX (모르는 번호)',
+    message: '[검찰청] 고객님 명의 계좌가 범죄에 연루되었습니다. 안전한 계좌로 돈을 옮기지 않으면 체포됩니다. 지금 바로 연락 주세요.',
+    isSafe: false,
+    explanation: '검찰청, 경찰청, 금융감독원은 절대 전화나 문자로 돈을 옮기라고 하지 않습니다. 이런 전화가 오면 바로 끊고, 가족이나 112에 알려주세요.'
+  }
+];
+
+function renderPhishing() {
+  var tab = state.phishing.tab;
+  var speech = '전화와 문자 사용법, 그리고 사기 예방 코너입니다. 위쪽에서 스팸 차단 팁을 보시거나, 사기 문자 구별 퀴즈를 풀어보세요.';
+
+  return '' +
+    '<div class="panel panel-navy">' +
+      '<div class="row-between">' +
+        '<h1 class="h1">☎️ 전화·문자 &amp; 사기 예방</h1>' +
+        speakBtn(speech) +
+      '</div>' +
+      '<div class="tabs mt-3">' +
+        '<button type="button" class="tab ' + (tab === 'tips' ? 'on' : '') + '" onclick="state.phishing.tab = \'tips\'; refresh();">📋 필수 전화·문자 팁</button>' +
+        '<button type="button" class="tab ' + (tab === 'quiz' ? 'on-red' : '') + '" onclick="state.phishing.tab = \'quiz\'; refresh();">🚨 사기 문자 퀴즈</button>' +
+      '</div>' +
+    '</div>' +
+
+    (tab === 'tips' ? renderPhishingTips() : renderPhishingQuiz());
+}
+
+function renderPhishingTips() {
+  return '' +
+    '<div class="stack mt-3">' +
+
+      '<div class="panel">' +
+        '<div class="row-between">' +
+          '<h2 class="h2">1. 귀찮은 광고(스팸) 전화 차단하기</h2>' +
+          speakBtn('광고 전화 차단하는 법입니다. 전화 앱을 열고 최근 기록에서 차단하고 싶은 번호를 누른 뒤, 느낌표 모양이나 더보기 버튼을 눌러 차단을 선택하세요.') +
+        '</div>' +
+        '<ol class="num-list mt-2">' +
+          '<li>스마트폰의 초록색 <strong>[전화]</strong> 그림을 누릅니다.</li>' +
+          '<li>아래쪽 <strong>[최근 기록]</strong>에서 차단할 번호를 한 번 누릅니다.</li>' +
+          '<li>오른쪽의 <strong>[느낌표(i)]</strong> 또는 <strong>[더보기]</strong>를 누릅니다.</li>' +
+          '<li>맨 아래 빨간색 글씨 <strong>[차단]</strong>을 누르면 끝!</li>' +
+        '</ol>' +
+        '<div class="notice notice-blue mt-2">📞 모르는 번호로 전화가 오면 받지 않아도 괜찮아요. 급한 일이면 다시 전화가 옵니다.</div>' +
+      '</div>' +
+
+      '<div class="panel">' +
+        '<div class="row-between">' +
+          '<h2 class="h2">2. 문자 글씨를 크게 확대하기</h2>' +
+          speakBtn('문자 글씨를 크게 보는 법입니다. 문자 내용을 보실 때 엄지와 검지 두 손가락을 화면에 대고 바깥쪽으로 쭉 벌려보세요. 돋보기처럼 글씨가 커집니다.') +
+        '</div>' +
+        '<p class="body-txt mt-2">문자를 읽을 때 글씨가 너무 작다면? <strong>엄지손가락과 검지손가락 두 개</strong>를 화면에 대고 바깥쪽으로 쭉 벌려보세요! (사진 확대할 때와 똑같아요)</p>' +
+        '<div class="notice notice-green mt-2 center strong">🤏 두 손가락을 화면에 대고 → 🖐️ 양옆으로 쭉 벌리기!</div>' +
+      '</div>' +
+
+      '<div class="panel panel-red">' +
+        '<div class="row-between">' +
+          '<h2 class="h2">3. 돈을 보내라고 하면 무조건 의심!</h2>' +
+          speakBtn('돈을 보내라고 하면 무조건 의심하세요. 은행, 검찰, 경찰은 전화로 돈을 옮기라고 하지 않습니다. 일단 전화를 끊고 가족에게 먼저 이야기하세요.') +
+        '</div>' +
+        '<ul class="check-list mt-2">' +
+          '<li>은행·검찰·경찰은 전화로 <strong>돈을 옮기라고 하지 않습니다.</strong></li>' +
+          '<li>“카드가 정지됐다”, “범죄에 연루됐다”는 말이 나오면 <strong>바로 전화를 끊으세요.</strong></li>' +
+          '<li>문자에 있는 인터넷 주소(파란 글씨)는 <strong>절대 누르지 마세요.</strong></li>' +
+          '<li>혼자 판단하지 말고 <strong>가족에게 먼저</strong> 말해주세요.</li>' +
+        '</ul>' +
+        '<div class="notice notice-red mt-2">☎️ <strong>보이스피싱 신고 112</strong> · <strong>금융사기 신고 1332</strong></div>' +
+      '</div>' +
+
+    '</div>';
+}
+
+function renderPhishingQuiz() {
+  var qIdx = state.phishing.quizIndex;
+  var quiz = phishingQuizzes[qIdx];
+  var answered = state.phishing.answered;
+  var resultHtml = '';
+
+  if (answered) {
+    resultHtml =
+      '<div class="notice ' + (state.phishing.isCorrect ? 'notice-green' : 'notice-amber') + '">' +
+        '<div class="h3" style="color:' + (state.phishing.isCorrect ? '#047857' : '#C2410C') + ';margin-bottom:.4rem;">' +
+          (state.phishing.isCorrect ? '🎉 정답입니다! 참 잘하셨어요!' : '💡 아쉽지만 다시 한번 확인해 봐요!') +
+        '</div>' +
+        '<p class="body-txt">' + quiz.explanation + '</p>' +
+      '</div>' +
+      '<button type="button" class="btn btn-navy btn-lg btn-block mt-3" onclick="nextPhishingQuiz()">' +
+        (qIdx + 1 < phishingQuizzes.length ? '다음 문제 풀어보기 👉' : '🔄 처음 문제부터 다시 풀기') +
+      '</button>';
+  } else {
+    resultHtml =
+      '<div class="grid grid-2">' +
+        '<button type="button" class="btn btn-green btn-lg" onclick="answerPhishingQuiz(true)">⭕ 눌러도 돼요!</button>' +
+        '<button type="button" class="btn btn-red btn-lg" onclick="answerPhishingQuiz(false)">❌ 절대 누르면 안 돼요!</button>' +
+      '</div>';
+  }
+
+  return '' +
+    '<div class="panel panel-red mt-3">' +
+      '<div class="row-between">' +
+        '<span class="pill pill-red">문제 ' + (qIdx + 1) + ' / ' + phishingQuizzes.length + '</span>' +
+        speakBtn('도착한 문자 내용입니다. ' + quiz.message + ' 이 문자를 눌러도 될까요, 아니면 절대 누르면 안 될까요?') +
+      '</div>' +
+      '<h2 class="h2 mt-2">이런 문자가 왔습니다. 어떻게 해야 할까요?</h2>' +
+      '<div class="stack-sm mt-3" style="background:#F1F5F9;border:3px solid #94A3B8;border-radius:1rem;padding:.9rem;">' +
+        '<div class="small">보낸 사람: ' + quiz.sender + '</div>' +
+        '<div style="background:#fff;border:1px solid #CBD5E1;border-radius:.8rem;padding:.8rem;font-size:1rem;font-weight:700;color:#0F172A;line-height:1.6;">' + quiz.message + '</div>' +
+      '</div>' +
+      '<div class="mt-3">' + resultHtml + '</div>' +
+    '</div>';
+}
+
+function answerPhishingQuiz(userChoiceIsSafe) {
+  var quiz = phishingQuizzes[state.phishing.quizIndex];
+  state.phishing.answered = true;
+  state.phishing.isCorrect = (userChoiceIsSafe === quiz.isSafe);
+  speakText((state.phishing.isCorrect ? '정답입니다! ' : '조심하셔야 해요 어르신! ') + quiz.explanation);
+  refresh();
+}
+
+function nextPhishingQuiz() {
+  state.phishing.answered = false;
+  state.phishing.quizIndex = (state.phishing.quizIndex + 1) % phishingQuizzes.length;
+  refresh();
+}
+
+
+/* ============================================================
+   메뉴 8. 도움말 · 이 앱 사용법 + 긴급 해결
+   ============================================================ */
+var emergencyCards = [
+  {
+    icon: '⬛',
+    title: '화면이 갑자기 까매졌어요!',
+    note: 'border-color:#334155;background:#F8FAFC;',
+    solution: '고장 난 것이 아니니 걱정 마세요! 배터리를 아끼려고 화면이 잠시 잠든 것입니다. 스마트폰 오른쪽 옆면에 있는 길쭉한 [전원 버튼]을 한 번만 딸깍 눌러보세요.'
+  },
+  {
+    icon: '🔇',
+    title: '갑자기 소리가 안 나요!',
+    note: 'border-color:#2563EB;background:#EFF6FF;',
+    solution: '무음 모드가 되었거나 소리가 줄어든 상태입니다. 스마트폰 옆면에 있는 [소리 키우기(위쪽) 버튼]을 여러 번 꾹꾹 눌러보세요.'
+  },
+  {
+    icon: '🪟',
+    title: '이상한 광고 창이 자꾸 떠요!',
+    note: 'border-color:#DC2626;background:#FEF2F2;',
+    solution: '이상한 글씨를 누르지 마시고, 화면 맨 아래쪽 모서리에 있는 [삼각형(◀) 뒤로가기 버튼]이나 가운데 [네모·동그라미 홈 버튼]을 눌러서 빠져나오세요.'
+  },
+  {
+    icon: '🔄',
+    title: '화면이 멈추고 아무것도 안 눌려요!',
+    note: 'border-color:#F59E0B;background:#FFFBEB;',
+    solution: '스마트폰이 잠시 힘든 상태입니다. 오른쪽 옆면 [전원 버튼]을 3초 정도 꾹 누르고 계시면 화면에 [다시 시작] 버튼이 나옵니다. 그걸 누르면 새로 고쳐집니다.'
+  },
+  {
+    icon: '📵',
+    title: '인터넷이 안 터져요!',
+    note: 'border-color:#7E22CE;background:#FAF5FF;',
+    solution: '화면 맨 위를 손가락으로 내려 와이파이(📶)를 눌러 켜 보세요. 그래도 안 되면 [비행기 모드]가 켜져 있는지 확인하세요. 밖에서는 데이터(요금)를 켜야 합니다.'
+  }
+];
+
+function renderHelp() {
+  var tab = state.help.tab;
+  var speech = '도움말입니다. 이 앱 사용법과, 화면이 까매지거나 소리가 안 날 때의 해결 방법이 있습니다. 위쪽에서 골라 눌러주세요.';
+
+  return '' +
+    '<div class="panel panel-purple">' +
+      '<div class="row-between">' +
+        '<h1 class="h1">🆘 도움말</h1>' +
+        speakBtn(speech) +
+      '</div>' +
+      '<div class="tabs mt-3">' +
+        '<button type="button" class="tab ' + (tab === 'app' ? 'on' : '') + '" onclick="state.help.tab = \'app\'; refresh();">🙋 이 앱 사용법</button>' +
+        '<button type="button" class="tab ' + (tab === 'urgent' ? 'on-red' : '') + '" onclick="state.help.tab = \'urgent\'; refresh();">🧯 긴급 해결</button>' +
+      '</div>' +
+    '</div>' +
+
+    (tab === 'app' ? renderAppGuide() : renderUrgentHelp());
+}
+
+function renderAppGuide() {
+  return '' +
+    '<div class="stack mt-3">' +
+
+      '<div class="panel panel-navy">' +
+        '<div class="row-between">' +
+          '<h2 class="h2">이 앱은 이렇게 써요</h2>' +
+          speakBtn('처음으로 버튼을 누르면 첫 화면으로 돌아갑니다. 이전으로 버튼을 누르면 바로 앞 화면으로 갑니다. 초록색 소리 버튼을 누르면 제가 안내를 읽어드립니다.') +
+        '</div>' +
+        '<div class="stack-sm mt-2">' +
+          '<div class="row"><span class="emoji-lg">🏠</span><div><strong>처음으로</strong> — 화면 맨 위 왼쪽 노란 버튼. 언제든 첫 화면으로 돌아갑니다.</div></div>' +
+          '<div class="row"><span class="emoji-lg">⬅️</span><div><strong>이전으로</strong> — 바로 앞 화면으로 한 칸 돌아갑니다.</div></div>' +
+          '<div class="row"><span class="emoji-lg">🔊</span><div><strong>소리로 듣기</strong> — 초록색 버튼을 누르면 손주가 안내를 읽어드려요.</div></div>' +
+          '<div class="row"><span class="emoji-lg">🔠</span><div><strong>글자 크기</strong> — 화면 위쪽에서 <strong>보통 / 크게 / 아주 크게</strong>로 바꿀 수 있어요.</div></div>' +
+          '<div class="row"><span class="emoji-lg">✨</span><div><strong>반짝이는 버튼</strong> — 주황색으로 반짝이면 다음에 누를 버튼이에요.</div></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="panel">' +
+        '<h2 class="h2">연습하는 순서</h2>' +
+        '<ol class="num-list mt-2">' +
+          '<li>첫 화면에서 배우고 싶은 메뉴를 하나 고릅니다.</li>' +
+          '<li>안내를 읽고, 반짝이는 버튼을 천천히 눌러봅니다.</li>' +
+          '<li>틀려도 괜찮아요. 아무 일도 일어나지 않고 안내만 다시 나옵니다.</li>' +
+          '<li>끝까지 하면 “참 잘하셨어요”가 나옵니다. <strong>다시 연습하기</strong>로 몇 번이고 반복하세요.</li>' +
+        '</ol>' +
+        '<div class="notice notice-amber mt-2">💡 이 앱은 연습용이에요. 여기서 주문해도 실제로 돈이 나가지 않고, 실제로 택시가 오지도 않습니다. 마음 놓고 눌러보세요!</div>' +
+      '</div>' +
+
+      '<div class="panel">' +
+        '<h2 class="h2">메뉴 한눈에 보기</h2>' +
+        '<ul class="check-list mt-2">' +
+          '<li><strong>1. 무인주문기</strong> — 카페·식당에서 화면으로 주문하고 카드로 결제하는 연습</li>' +
+          '<li><strong>2. 스마트폰 기초</strong> — 카톡 사진 보내기, 글씨·밝기 조절, 와이파이·손전등</li>' +
+          '<li><strong>3. 전화·문자 &amp; 사기 예방</strong> — 스팸 차단과 사기 문자 구별 퀴즈</li>' +
+          '<li><strong>4. 택시 부르기 &amp; 길찾기</strong> — 목적지 고르고 택시 부르기, 지도 보는 법</li>' +
+          '<li><strong>5. 영상통화 &amp; 말로 검색</strong> — 페이스톡 받기·끊기, 마이크로 검색하기</li>' +
+          '<li><strong>6. QR코드 &amp; 유튜브</strong> — QR코드 찍기, 영상 크게 보기</li>' +
+          '<li><strong>7. 병원 접수 &amp; 건강보험증</strong> — 무인접수기, 휴대폰 건강보험증</li>' +
+        '</ul>' +
+      '</div>' +
+
+    '</div>';
+}
+
+function renderUrgentHelp() {
+  var speech = '당황했을 때 보는 긴급 도움말입니다. 화면이 까매졌거나 소리가 안 날 때 아래 카드의 해결 방법을 눌러서 소리로 들어보세요.';
+  var cards = '';
+
+  for (var i = 0; i < emergencyCards.length; i++) {
+    var card = emergencyCards[i];
+    cards +=
+      '<div class="panel" style="' + card.note + '">' +
+        '<div class="row-between">' +
+          '<h2 class="h2"><span class="emoji-lg" style="vertical-align:middle;">' + card.icon + '</span> ' + card.title + '</h2>' +
+          speakBtn(card.title + ' ' + card.solution) +
+        '</div>' +
+        '<p class="body-txt mt-2" style="background:#fff;border:2px solid #E2E8F0;border-radius:.9rem;padding:.8rem;">👉 ' + card.solution + '</p>' +
+      '</div>';
+  }
+
+  return '' +
+    '<div class="panel panel-purple">' +
+      '<p class="lead">스마트폰은 쉽게 고장 나지 않아요! 천천히 아래 방법대로 따라 해보세요.</p>' +
+      speakBtn(speech) +
+    '</div>' +
+    '<div class="stack mt-3">' + cards + '</div>' +
+    '<div class="notice notice-red mt-3">🚑 몸이 아프거나 크게 다치셨다면 <strong>119</strong>에 전화하세요. 응급 상황은 이 앱보다 전화가 먼저입니다.</div>';
+}
+
+
+/* ============================================================
+   메뉴 4. 택시 부르기 & 길찾기 연습
+   ============================================================ */
+var taxiPlaces = [
+  { id: 'hospital', name: '부산대학교병원', emoji: '🏥', why: '진료 받으러', fare: 6800, minutes: 12, area: '서구 구덕로' },
+  { id: 'market', name: '부전시장', emoji: '🛒', why: '장 보러', fare: 4900, minutes: 8, area: '부산진구 부전동' },
+  { id: 'son', name: '아들 집 (해운대)', emoji: '🏠', why: '아들 보러', fare: 12500, minutes: 25, area: '해운대구 우동' },
+  { id: 'pharmacy', name: '우리 동네 약국', emoji: '💊', why: '약 타러', fare: 3200, minutes: 4, area: '동래구 온천동' }
+];
+
+function startTaxi() {
+  state.taxi = { step: 1, dest: null, pickup: '우리 집 (현재 위치)' };
+  navigateTo('taxi');
+}
+
+function taxiSpeakText() {
+  var d = state.taxi.dest;
+  if (state.taxi.step === 1) {
+    return '택시 부르기 연습입니다. 지금 계신 곳은 우리 집으로 되어 있어요. 어디로 가실지 아래에서 골라 눌러주세요.';
+  }
+  if (state.taxi.step === 2) {
+    return '출발지는 우리 집, 도착지는 ' + (d ? d.name : '') + '입니다. 예상 요금은 ' + (d ? won(d.fare) : '') + ', 걸리는 시간은 약 ' + (d ? d.minutes : '') + '분입니다. 결제는 카드로 하고, 괜찮으시면 택시 부르기 버튼을 눌러주세요.';
+  }
+  if (state.taxi.step === 3) {
+    return '택시를 불렀습니다. 차 번호는 부산 십이 가 삼사오육이고, 삼 분 뒤에 도착합니다. 기사님이 전화하시면 받아주세요.';
+  }
+  return '지도로 길 찾는 방법입니다. 지도 앱을 열고 파란색 길찾기 버튼을 누른 뒤, 출발지는 현재 위치, 도착지는 가고 싶은 곳으로 정하면 됩니다.';
+}
+
+function renderTaxi() {
+  var t = state.taxi;
+  var d = t.dest;
+  var body = '';
+  var guide = '';
+
+  var dots = '';
+  for (var i = 1; i <= 4; i++) {
+    var cls = 'step-dot';
+    if (t.step > i) cls += ' done';
+    if (t.step === i) cls += ' on';
+    dots += '<span class="' + cls + '"></span>';
+  }
+
+  /* ---------- 1단계: 목적지 고르기 ---------- */
+  if (t.step === 1) {
+    guide = '1단계: 지금 계신 곳은 우리 집이에요. 어디로 가실까요? 가고 싶은 곳을 눌러주세요.';
+    var cards = '';
+    for (var j = 0; j < taxiPlaces.length; j++) {
+      var p = taxiPlaces[j];
+      cards +=
+        '<button type="button" class="card card-amber" onclick="selectTaxiPlace(\'' + p.id + '\')">' +
+          '<div class="row-top">' +
+            '<span class="dest-emoji">' + p.emoji + '</span>' +
+            '<div class="grow">' +
+              '<div class="h3">' + p.name + '</div>' +
+              '<div class="small">' + p.why + ' · ' + p.area + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="row-between mt-2" style="border-top:2px solid #FEF3C7;padding-top:.5rem;">' +
+            '<span class="small">예상 ' + won(p.fare) + '</span>' +
+            '<span class="small">약 ' + p.minutes + '분</span>' +
+          '</div>' +
+        '</button>';
+    }
+
+    body =
+      '<div class="panel panel-soft-blue" style="border-color:#93C5FD;">' +
+        '<div class="row-between">' +
+          '<span class="strong">📍 출발지</span>' +
+          '<span class="pill pill-blue">' + t.pickup + '</span>' +
+        '</div>' +
+        '<p class="small mt-2">휴대폰이 지금 있는 곳을 알아서 찾아줍니다. 따로 입력하지 않아도 돼요.</p>' +
+      '</div>' +
+      '<h2 class="h2 mt-3">어디로 가실까요?</h2>' +
+      '<div class="grid grid-2 mt-2">' + cards + '</div>' +
+      '<div class="notice notice-amber mt-3">💡 요금과 시간은 길이 막히면 조금 달라질 수 있어요.</div>';
+  }
+
+  /* ---------- 2단계: 요금·시간 확인 후 부르기 ---------- */
+  if (t.step === 2 && d) {
+    guide = '2단계: 출발지는 우리 집, 도착지는 ' + d.name + '이에요. 예상 요금은 ' + won(d.fare) + ', 약 ' + d.minutes + '분 걸려요. 괜찮으시면 택시 부르기 버튼을 눌러주세요.';
+
+    body =
+      '<div class="panel panel-orange">' +
+        '<h2 class="h2">🚕 이렇게 부를까요?</h2>' +
+        '<div class="mt-2">' +
+          '<div class="price-row"><span class="small">출발지</span><span>📍 ' + t.pickup + '</span></div>' +
+          '<div class="price-row"><span class="small">도착지</span><span>' + d.emoji + ' ' + d.name + '</span></div>' +
+          '<div class="price-row"><span class="small">예상 요금</span><span class="big-price" style="font-size:1.5rem;">' + won(d.fare) + '</span></div>' +
+          '<div class="price-row"><span class="small">걸리는 시간</span><span>약 ' + d.minutes + '분</span></div>' +
+          '<div class="price-row"><span class="small">결제 방법</span><span>카드 (내릴 때 기사님 화면에 대기)</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-orange btn-lg btn-block mt-3 hint-active" onclick="callTaxi()">🚕 택시 부르기</button>' +
+      '<button type="button" class="btn btn-gray btn-block mt-2" onclick="state.taxi.step = 1; state.taxi.dest = null; refresh();">↩️ 목적지 다시 고르기</button>' +
+      '<div class="notice notice-blue mt-3">💡 카드가 없으시면 기사님께 <strong>“현금으로 낼게요”</strong>라고 말씀하시면 됩니다.</div>';
+  }
+
+  /* ---------- 3단계: 배차 완료 ---------- */
+  if (t.step === 3 && d) {
+    guide = '3단계: 택시를 불렀습니다. 차 번호는 부산 십이 가 삼사오육이고, 삼 분 뒤에 도착합니다. 기사님이 전화하시면 받아주세요.';
+
+    body =
+      '<div class="panel panel-soft-green center" style="border-color:#047857;">' +
+        '<div class="emoji-xl">🎉</div>' +
+        '<h2 class="h2" style="color:#047857;">택시가 오고 있어요!</h2>' +
+        '<p class="body-txt mt-2">' + d.emoji + ' ' + d.name + '까지 모셔다 드립니다.</p>' +
+        '<div class="mt-3">' +
+          '<div class="small">차 번호</div>' +
+          '<div class="car-plate mt-2">부산 12가 3456</div>' +
+        '</div>' +
+        '<div class="grid grid-2-tight mt-3">' +
+          '<div class="panel" style="padding:.8rem;"><div class="small">도착까지</div><div class="h2">약 3분</div></div>' +
+          '<div class="panel" style="padding:.8rem;"><div class="small">기사님</div><div class="h2">김○○</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="panel mt-3">' +
+        '<h3 class="h3">이렇게 하시면 돼요</h3>' +
+        '<ul class="check-list mt-2">' +
+          '<li>기사님이 전화하시면 <strong>받아서</strong> “네, 맞습니다” 하고 말하세요.</li>' +
+          '<li>차 번호 <strong>12가 3456</strong>을 꼭 확인하고 타세요.</li>' +
+          '<li>타시면 기사님께 <strong>“' + d.name + ' 가주세요”</strong> 하고 말하세요.</li>' +
+          '<li>내릴 때 카드를 기사님 화면에 <strong>대면 결제</strong>됩니다.</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="row mt-3">' +
+        '<button type="button" class="btn btn-navy grow" onclick="state.taxi.step = 4; refresh();">🗺️ 지도 길찾기 팁 보기</button>' +
+        '<button type="button" class="btn btn-gray grow" onclick="startTaxi()">🔄 다시 연습하기</button>' +
+      '</div>';
+  }
+
+  /* ---------- 4단계: 지도 길찾기 팁 ---------- */
+  if (t.step === 4) {
+    guide = '4단계: 지도로 길 찾는 방법입니다. 지도 앱을 열고 파란색 길찾기 버튼을 누른 뒤, 출발지는 현재 위치, 도착지는 가시고 싶은 곳으로 정하시면 됩니다.';
+
+    body =
+      '<div class="panel panel-blue">' +
+        '<h2 class="h2">🗺️ 지도로 길찾기 — 이렇게 하세요</h2>' +
+        '<p class="lead mt-2">지도 앱은 <strong>카카오맵</strong>이나 <strong>네이버 지도</strong>를 쓰시면 됩니다. 둘 다 똑같이 생겼어요.</p>' +
+      '</div>' +
+
+      '<div class="map-box mt-3">' +
+        '<svg viewBox="0 0 420 230" role="img" aria-label="우리 집에서 병원까지 가는 길을 그린 지도 그림">' +
+          '<rect x="0" y="0" width="420" height="230" fill="#E8F5E9"></rect>' +
+          '<rect x="0" y="92" width="420" height="16" fill="#FFFFFF"></rect>' +
+          '<rect x="150" y="0" width="16" height="230" fill="#FFFFFF"></rect>' +
+          '<rect x="300" y="0" width="12" height="230" fill="#FFFFFF"></rect>' +
+          '<rect x="0" y="160" width="420" height="10" fill="#FFFFFF"></rect>' +
+          '<rect x="40" y="30" width="70" height="45" fill="#C8E6C9" stroke="#A5D6A7"></rect>' +
+          '<rect x="200" y="130" width="80" height="50" fill="#C8E6C9" stroke="#A5D6A7"></rect>' +
+          '<rect x="330" y="30" width="70" height="55" fill="#C8E6C9" stroke="#A5D6A7"></rect>' +
+          '<path d="M60 190 L158 190 L158 100 L306 100 L306 60 L390 60" fill="none" stroke="#1D4ED8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"></path>' +
+          '<path d="M60 190 L158 190 L158 100 L306 100 L306 60 L390 60" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>' +
+          '<circle cx="60" cy="190" r="9" fill="#047857" stroke="#FFFFFF" stroke-width="3"></circle>' +
+          '<circle cx="390" cy="60" r="10" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"></circle>' +
+          '<text x="60" y="216" font-size="13" font-weight="700" text-anchor="middle" fill="#065F46">우리 집</text>' +
+          '<text x="390" y="42" font-size="13" font-weight="700" text-anchor="middle" fill="#991B1B">병원</text>' +
+          '<text x="230" y="90" font-size="12" font-weight="700" text-anchor="middle" fill="#475569">큰길 따라 12분</text>' +
+        '</svg>' +
+      '</div>' +
+
+      '<div class="panel mt-3">' +
+        '<h3 class="h3">순서대로 따라 해보세요</h3>' +
+        '<ol class="num-list mt-2">' +
+          '<li>초록색 <strong>지도 앱</strong>(카카오맵 또는 네이버 지도)을 누릅니다.</li>' +
+          '<li>화면 위쪽 <strong>검색창</strong>에 가고 싶은 곳 이름을 칩니다. (또는 🎙️ 마이크로 말합니다)</li>' +
+          '<li>파란색 <strong>[길찾기]</strong> 버튼을 누릅니다.</li>' +
+          '<li>출발지는 <strong>[현재 위치]</strong>, 도착지는 방금 찾은 곳으로 정합니다.</li>' +
+          '<li>아래에서 <strong>🚶 도보 / 🚌 버스 / 🚇 지하철</strong> 중에서 고릅니다.</li>' +
+          '<li><strong>[안내 시작]</strong>을 누르면 말로 길을 알려줍니다.</li>' +
+        '</ol>' +
+      '</div>' +
+
+      '<div class="panel panel-amber mt-3">' +
+        '<h3 class="h3">큰 글씨로 지도 보는 요령</h3>' +
+        '<ul class="check-list mt-2">' +
+          '<li>두 손가락을 <strong>벌리면 지도가 커지고</strong>, 오므리면 작아집니다.</li>' +
+          '<li>화면 위 <strong>글자 크기</strong>를 <strong>아주 크게</strong>로 바꿔두세요.</li>' +
+          '<li>파란 점이 <strong>내가 있는 곳</strong>, 빨간 핀이 <strong>갈 곳</strong>이에요.</li>' +
+          '<li>길을 잃으면 지도 아래 <strong>[현재 위치]</strong> 버튼을 누르면 다시 찾아줍니다.</li>' +
+        '</ul>' +
+      '</div>' +
+
+      '<div class="row mt-3">' +
+        '<button type="button" class="btn btn-navy grow" onclick="state.taxi.step = 3; refresh();">↩️ 배차 화면으로</button>' +
+        '<button type="button" class="btn btn-gray grow" onclick="goHome()">🏠 처음으로</button>' +
+      '</div>';
+  }
+
+  return '' +
+    '<div class="row-between">' +
+      '<div class="steps" aria-hidden="true">' + dots + '</div>' +
+      '<span class="pill pill-orange">택시 연습 ' + t.step + ' / 4</span>' +
+    '</div>' +
+
+    '<div class="panel panel-amber mt-2">' +
+      '<div class="row-between">' +
+        '<h1 class="h1">🚕 택시 부르기 &amp; 길찾기</h1>' +
+        speakBtn(taxiSpeakText()) +
+      '</div>' +
+    '</div>' +
+
+    '<div class="guide mt-2">' +
+      '<span class="guide-emoji">🧑‍🦱</span>' +
+      '<div>' +
+        '<span class="guide-label">손주의 친절한 안내</span>' +
+        '<p class="guide-text">' + guide + '</p>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="mt-3">' + body + '</div>';
+}
+
+function selectTaxiPlace(placeId) {
+  var found = null;
+  for (var i = 0; i < taxiPlaces.length; i++) {
+    if (taxiPlaces[i].id === placeId) found = taxiPlaces[i];
+  }
+  if (!found) return;
+  state.taxi.dest = found;
+  state.taxi.step = 2;
+  refresh();
+}
+
+function callTaxi() {
+  state.taxi.step = 3;
+  speakText('택시를 불렀습니다. 차 번호는 부산 십이 가 삼사오육이고, 삼 분 뒤에 도착합니다. 기사님이 전화하시면 받아주세요.');
+  refresh();
+}
+
+
+/* ============================================================
+   메뉴 5. 영상통화 & 말로 검색하기
+   ============================================================ */
+function startVideo() {
+  state.video = { tab: 'call', callStep: 1, muted: false, camera: 'front', speaker: true, searchStep: 1 };
+  navigateTo('video');
+}
+
+function setVideoTab(tab) {
+  state.video.tab = tab;
+  refresh();
+}
+
+function videoSpeakText() {
+  var v = state.video;
+  if (v.tab === 'call') {
+    if (v.callStep === 1) return '영상통화 연습입니다. 딸과의 채팅방에서 오른쪽 위에 있는 카메라 모양 버튼을 눌러 영상통화를 걸어보세요.';
+    if (v.callStep === 2) return '지금 딸에게 전화를 거는 중입니다. 딸이 받으면 연결됩니다. 연결되었습니다 버튼을 눌러 통화 화면으로 가보세요.';
+    if (v.callStep === 3) return '통화 중 화면입니다. 마이크를 끄거나, 카메라를 바꾸거나, 빨간색 종료 버튼으로 전화를 끊어보세요.';
+    if (v.callStep === 5) return '이번에는 딸에게서 전화가 왔습니다. 초록색 받기 버튼을 누르면 통화가 시작됩니다.';
+    return '통화를 잘 마치셨습니다. 받기는 초록색, 끊기는 빨간색 버튼이라는 것만 기억하시면 됩니다.';
+  }
+  if (v.searchStep === 1) return '말로 검색하기 연습입니다. 검색창 오른쪽에 있는 빨간 마이크 버튼을 눌러보세요.';
+  if (v.searchStep === 2) return '이제 말씀하세요. 부산 오늘 날씨 알려줘, 라고 또박또박 말해보세요.';
+  return '검색 결과입니다. 말로 검색하면 글자를 치지 않아도 됩니다.';
+}
+
+function renderVideo() {
+  var v = state.video;
+  var guide = '';
+  var body = '';
+  var title = '';
+
+  if (v.tab === 'call') {
+    if (v.callStep === 1) guide = '1단계: 딸과의 채팅방에서 오른쪽 위 📹 버튼을 눌러 영상통화를 걸어보세요.';
+    else if (v.callStep === 2) guide = '2단계: 지금 딸에게 전화를 거는 중이에요. 딸이 받으면 통화가 연결됩니다. 연결 버튼을 눌러보세요.';
+    else if (v.callStep === 3) guide = '3단계: 통화 중이에요. 아래 버튼을 눌러 마이크·카메라를 바꿔보고, 빨간 종료 버튼으로 끊어보세요.';
+    else if (v.callStep === 5) guide = '전화 받는 연습이에요. 딸에게서 영상통화가 왔습니다. 초록색 받기 버튼을 눌러보세요.';
+    else guide = '참 잘하셨어요! 영상통화를 끝까지 해보셨습니다.';
+    title = '📞 영상통화(페이스톡) 연습';
+    body = renderVideoCall();
+  } else {
+    if (v.searchStep === 1) guide = '1단계: 검색창 오른쪽 빨간 마이크(🎙️) 버튼을 눌러보세요.';
+    else if (v.searchStep === 2) guide = '2단계: “부산 오늘 날씨 알려줘”라고 또박또박 말해보세요.';
+    else guide = '3단계: 말로 검색한 결과가 나왔어요. 글자를 치지 않아도 됩니다!';
+    title = '🎙️ 말로 검색하기 연습';
+    body = renderVoiceSearch();
+  }
+
+  return '' +
+    '<div class="panel panel-green">' +
+      '<div class="row-between">' +
+        '<h1 class="h1">📞 영상통화 &amp; 말로 검색</h1>' +
+        speakBtn(videoSpeakText()) +
+      '</div>' +
+      '<div class="tabs mt-3">' +
+        '<button type="button" class="tab ' + (v.tab === 'call' ? 'on' : '') + '" onclick="setVideoTab(\'call\')">📹 영상통화</button>' +
+        '<button type="button" class="tab ' + (v.tab === 'search' ? 'on' : '') + '" onclick="setVideoTab(\'search\')">🎙️ 말로 검색</button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="guide mt-2">' +
+      '<span class="guide-emoji">🧑‍🦱</span>' +
+      '<div>' +
+        '<span class="guide-label">손주의 친절한 안내</span>' +
+        '<p class="guide-text">' + guide + '</p>' +
+      '</div>' +
+    '</div>' +
+
+    '<h2 class="h2 mt-3">' + title + '</h2>' +
+    '<div class="mt-2">' + body + '</div>';
+}
+
+/* ---------- 5-1. 영상통화 ---------- */
+function renderVideoCall() {
+  var v = state.video;
+
+  /* 1단계: 채팅방에서 걸기 */
+  if (v.callStep === 1) {
+    return '' +
+      '<div class="phone">' +
+        '<div class="phone-screen">' +
+          '<div class="phone-statusbar"><span>오전 10:20</span><span>🔋 95%</span></div>' +
+          '<div style="background:#A9BDCE;padding:.6rem .8rem;display:flex;align-items:center;justify-content:space-between;gap:.4rem;">' +
+            '<span class="strong">⬅️ 사랑하는 딸 💕</span>' +
+            '<button type="button" class="icon-btn hint-active" onclick="startVideoCall()" aria-label="영상통화 걸기">📹</button>' +
+          '</div>' +
+          '<div style="background:#BACEE0;flex:1;padding:.8rem;display:flex;flex-direction:column;gap:.6rem;">' +
+            '<div class="row-top"><span class="emoji-lg">👩</span><div class="bubble-you">엄마~ 오늘 뭐 하세요? 보고 싶어요 😊</div></div>' +
+            '<div style="align-self:flex-end;"><div class="bubble-me">나도 보고 싶다~ 잘 지내지?</div></div>' +
+          '</div>' +
+          '<div class="chat-input"><div class="row"><span class="icon-btn">➕</span><span class="chat-input-box">메시지 입력...</span></div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="notice notice-blue mt-3">💡 채팅방 <strong>오른쪽 위</strong>에 있는 📹 모양이 영상통화 버튼이에요. 누르면 바로 딸 얼굴이 보입니다.</div>';
+  }
+
+  /* 2단계: 거는 중 */
+  if (v.callStep === 2) {
+    return '' +
+      '<div class="call-screen">' +
+        '<span class="pill pill-white">딸에게 전화를 거는 중</span>' +
+        '<div class="call-avatar">👩</div>' +
+        '<div>' +
+          '<div class="h2" style="color:#fff;">사랑하는 딸 💕</div>' +
+          '<div class="small" style="color:#CBD5E1;margin-top:.3rem;">카카오톡 영상통화 · 연결 중</div>' +
+        '</div>' +
+        '<div class="call-controls">' +
+          '<button type="button" class="call-btn end" onclick="state.video.callStep = 1; refresh();">📵<span class="lbl" style="color:#fff;">끊기</span></button>' +
+          '<button type="button" class="call-btn accept hint-active" onclick="connectVideoCall()">📞<span class="lbl" style="color:#fff;">연결됨</span></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="notice notice-blue mt-3">💡 상대가 <strong>받으면</strong> 화면에 얼굴이 나옵니다. 연결되면 바로 이야기하시면 돼요.</div>';
+  }
+
+  /* 5단계: 전화 받기 */
+  if (v.callStep === 5) {
+    return '' +
+      '<div class="call-screen">' +
+        '<span class="pill pill-white">영상통화가 오고 있어요</span>' +
+        '<div class="call-avatar ringing">👩</div>' +
+        '<div>' +
+          '<div class="h2" style="color:#fff;">사랑하는 딸 💕</div>' +
+          '<div class="small" style="color:#CBD5E1;margin-top:.3rem;">카카오톡 영상통화 · 벨이 울리는 중</div>' +
+        '</div>' +
+        '<div class="call-controls">' +
+          '<button type="button" class="call-btn end" onclick="rejectVideoCall()">📵<span class="lbl">거절</span></button>' +
+          '<button type="button" class="call-btn accept hint-active" onclick="acceptVideoCall()">📞<span class="lbl" style="color:#fff;">받기</span></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="notice notice-green mt-3">💡 초록색 <strong>받기</strong>를 누르면 통화가 시작돼요. 받기 싫으시면 빨간색 <strong>거절</strong>을 누르면 됩니다.</div>';
+  }
+
+  /* 3단계: 통화 중 */
+  if (v.callStep === 3) {
+    return '' +
+      '<div class="call-screen">' +
+        '<div class="row-between" style="width:100%;">' +
+          '<span class="pill pill-green">통화 중 00:12</span>' +
+          '<span class="small" style="color:#CBD5E1;">' + (v.speaker ? '🔊 스피커 켜짐' : '🔈 스피커 꺼짐') + '</span>' +
+        '</div>' +
+        '<div class="call-video">' +
+          '<div class="self-view">' +
+            '<span style="font-size:1.6rem;">🧓</span>' +
+            '<span>내 얼굴</span>' +
+            '<span class="small" style="color:#CBD5E1;">' + (v.camera === 'front' ? '앞면' : '뒷면') + '</span>' +
+          '</div>' +
+          '<span class="emoji-xl">👩</span>' +
+          '<div class="strong">사랑하는 딸 💕</div>' +
+          '<div class="small" style="color:#CBD5E1;">' + (v.muted ? '내 마이크가 꺼져 있어요' : '이야기하는 중') + '</div>' +
+        '</div>' +
+        '<div class="call-controls">' +
+          '<button type="button" class="call-btn ' + (v.muted ? 'on' : '') + '" onclick="toggleCallMute()">🎤<span class="lbl">' + (v.muted ? '소리 켜기' : '음소거') + '</span></button>' +
+          '<button type="button" class="call-btn" onclick="flipCallCamera()">🔄<span class="lbl">카메라</span></button>' +
+          '<button type="button" class="call-btn ' + (v.speaker ? 'on' : '') + '" onclick="toggleCallSpeaker()">🔊<span class="lbl">스피커</span></button>' +
+          '<button type="button" class="call-btn end hint-active" onclick="endVideoCall()">📴<span class="lbl" style="color:#fff;">종료</span></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="notice notice-blue mt-3">💡 <strong>음소거</strong>는 내 목소리를 잠깐 끄는 것이고, <strong>종료</strong>를 누르면 전화가 끊깁니다.</div>';
+  }
+
+  /* 4단계: 완료 */
+  return '' +
+    '<div class="panel panel-soft-green center" style="border-color:#047857;">' +
+      '<div class="emoji-xl">🎉</div>' +
+      '<h2 class="h2" style="color:#047857;">영상통화를 잘 마치셨어요!</h2>' +
+      '<p class="body-txt mt-2">이제 딸 얼굴을 보면서 이야기하실 수 있어요.</p>' +
+    '</div>' +
+    '<div class="panel mt-3">' +
+      '<h3 class="h3">꼭 기억하세요</h3>' +
+      '<ul class="check-list mt-2">' +
+        '<li><strong>초록색 = 받기</strong>, <strong>빨간색 = 끊기</strong></li>' +
+        '<li>영상통화는 <strong>와이파이</strong>로 하면 요금이 나가지 않아요.</li>' +
+        '<li>화면이 어두우면 <strong>손전등</strong>을 켜거나 밝은 곳으로 가세요.</li>' +
+        '<li>말이 안 들리면 <strong>스피커</strong> 버튼을 눌러보세요.</li>' +
+      '</ul>' +
+    '</div>' +
+    '<div class="row mt-3">' +
+      '<button type="button" class="btn btn-green grow" onclick="state.video.callStep = 5; refresh();">📞 전화 받는 연습도 해보기</button>' +
+      '<button type="button" class="btn btn-navy grow" onclick="setVideoTab(\'search\')">🎙️ 말로 검색 배우기</button>' +
+    '</div>' +
+    '<button type="button" class="btn btn-gray btn-block mt-2" onclick="state.video.callStep = 1; refresh();">🔄 처음부터 다시 연습</button>';
+}
+
+function startVideoCall() {
+  state.video.callStep = 2;
+  state.video.muted = false;
+  refresh();
+}
+
+function connectVideoCall() {
+  state.video.callStep = 3;
+  speakText('통화가 연결되었습니다. 안녕하세요 어르신, 잘 지내셨어요?');
+  refresh();
+}
+
+function acceptVideoCall() {
+  state.video.callStep = 3;
+  speakText('받기를 눌렀습니다. 통화가 시작되었습니다.');
+  refresh();
+}
+
+function rejectVideoCall() {
+  showModal('지금은 연습 중이에요', '거절을 누르면 통화가 끊깁니다. 이번에는 초록색 받기 버튼으로 통화를 받아보세요.', '📵');
+}
+
+function toggleCallMute() {
+  state.video.muted = !state.video.muted;
+  refresh();
+}
+
+function flipCallCamera() {
+  state.video.camera = (state.video.camera === 'front') ? 'back' : 'front';
+  refresh();
+}
+
+function toggleCallSpeaker() {
+  state.video.speaker = !state.video.speaker;
+  refresh();
+}
+
+function endVideoCall() {
+  state.video.callStep = 4;
+  speakText('통화를 잘 마치셨어요! 참 잘하셨어요 어르신.');
+  refresh();
+}
+
+/* ---------- 5-2. 말로 검색 ---------- */
+function renderVoiceSearch() {
+  var v = state.video;
+
+  /* 1단계: 검색창에서 마이크 찾기 */
+  if (v.searchStep === 1) {
+    return '' +
+      '<div class="panel">' +
+        '<div class="search-bar">' +
+          '<span class="text placeholder">무엇을 찾으시나요?</span>' +
+          '<button type="button" class="mic-btn hint-active" onclick="state.video.searchStep = 2; refresh();" aria-label="마이크">🎙️</button>' +
+        '</div>' +
+        '<div class="row mt-3">' +
+          '<span class="pill pill-gray">요즘 많이 찾는 것</span>' +
+          '<span class="pill pill-white">부산 날씨</span>' +
+          '<span class="pill pill-white">가까운 약국</span>' +
+          '<span class="pill pill-white">버스 시간</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="notice notice-blue mt-3">💡 검색창 오른쪽의 <strong>빨간 마이크</strong>를 누르면 글자를 치지 않고 말로 찾을 수 있어요.</div>' +
+      '<div class="panel mt-3">' +
+        '<h3 class="h3">이런 것도 말로 해보세요</h3>' +
+        '<ul class="check-list mt-2">' +
+          '<li>“부산 날씨 알려줘”</li>' +
+          '<li>“딸에게 전화 걸어줘”</li>' +
+          '<li>“가까운 약국 찾아줘”</li>' +
+          '<li>“버스 몇 분 남았어”</li>' +
+        '</ul>' +
+      '</div>';
+  }
+
+  /* 2단계: 듣는 중 */
+  if (v.searchStep === 2) {
+    return '' +
+      '<div class="panel center" style="background:#0F172A;border-color:#0F172A;color:#fff;padding:1.6rem;">' +
+        '<div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
+        '<p class="h2 mt-3" style="color:#fff;">듣고 있어요. 말씀하세요</p>' +
+        '<p class="small mt-2" style="color:#CBD5E1;">예시: “부산 오늘 날씨 알려줘”</p>' +
+        '<button type="button" class="mic-btn big listening mt-3" onclick="finishListening()" aria-label="말하기">🎙️</button>' +
+        '<div class="row mt-3" style="justify-content:center;">' +
+          '<button type="button" class="btn btn-ghost" onclick="state.video.searchStep = 1; refresh();">✖️ 그만하기</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="notice notice-amber mt-3">💡 빨간 마이크를 한 번 더 누르면 말하기가 끝나고, 제가 알아서 찾아드려요. 조용한 곳에서 또박또박 말해보세요.</div>';
+  }
+
+  /* 3단계: 결과 */
+  return '' +
+    '<div class="panel">' +
+      '<div class="search-bar">' +
+        '<span class="text">부산 오늘 날씨</span>' +
+        '<span class="mic-btn" style="background:#E2E8F0;border-color:#CBD5E1;color:#0F172A;">🎙️</span>' +
+      '</div>' +
+      '<div class="panel panel-soft-blue mt-3" style="border-color:#93C5FD;">' +
+        '<span class="pill pill-blue">검색 결과 (연습 예시)</span>' +
+        '<h3 class="h2 mt-2">🌤️ 부산 오늘 맑음</h3>' +
+        '<p class="body-txt mt-2">낮 최고 12도, 아침 최저 3도<br>바람은 약하게 붑니다. 따뜻하게 입고 나가세요.</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="panel panel-amber mt-3">' +
+      '<h3 class="h3">말로 검색 잘하는 요령</h3>' +
+      '<ul class="check-list mt-2">' +
+        '<li>조용한 곳에서 <strong>또박또박</strong> 말하세요.</li>' +
+        '<li>말이 끝나면 <strong>잠시 기다리세요.</strong> 화면에 결과가 나옵니다.</li>' +
+        '<li>결과가 엉뚱하면 <strong>마이크를 다시 눌러</strong> 천천히 말해보세요.</li>' +
+        '<li>“딸에게 전화 걸어줘”처럼 <strong>부탁하는 말</strong>도 됩니다.</li>' +
+      '</ul>' +
+    '</div>' +
+    '<div class="row mt-3">' +
+      '<button type="button" class="btn btn-green grow" onclick="state.video.searchStep = 1; refresh();">🔄 다시 해보기</button>' +
+      '<button type="button" class="btn btn-navy grow" onclick="setVideoTab(\'call\')">📹 영상통화 배우기</button>' +
+    '</div>';
+}
+
+function finishListening() {
+  state.video.searchStep = 3;
+  speakText('검색 결과입니다. 부산 오늘 맑음, 낮 최고 십이 도입니다.');
+  refresh();
+}
+
+
+/* ============================================================
+   메뉴 6. QR코드 찍기 & 유튜브 크게 보기
+   ============================================================ */
+var qrTargets = [
+  { id: 'menu', name: '식당 메뉴판 QR', emoji: '🍽️', where: '식탁 위 스탠드', result: 'menu' },
+  { id: 'coupon', name: '마트 할인권 QR', emoji: '🎟️', where: '전단지 / 포스터', result: 'coupon' },
+  { id: 'parking', name: '주차 정산 QR', emoji: '🅿️', where: '주차장 안내판', result: 'parking' }
+];
+
+function startQr() {
+  state.qr = { tab: 'qr', step: 1, target: null, aligned: false, detected: false };
+  navigateTo('qr');
+}
+
+function setQrTab(tab) {
+  state.qr.tab = tab;
+  refresh();
+}
+
+function qrSpeakText() {
+  if (state.qr.tab === 'yt') {
+    if (state.yt.full) return '유튜브 영상이 전체 화면으로 커졌습니다. 오른쪽 아래 전체화면 버튼을 다시 누르면 원래대로 돌아옵니다.';
+    return '유튜브 영상 크게 보기 연습입니다. 영상 아래 버튼으로 소리를 키우거나, 자막을 켜거나, 전체화면으로 크게 볼 수 있습니다.';
+  }
+  if (state.qr.step === 1) return 'QR코드 찍기 연습입니다. 어떤 QR코드를 찍어볼지 골라주세요.';
+  if (state.qr.step === 2) return '카메라 화면입니다. 노란 네모칸 안에 QR코드가 들어오게 맞춰주세요. 네모칸에 맞추기 버튼을 눌러보세요.';
+  return 'QR코드를 잘 읽었습니다. 화면에 메뉴나 할인권이 나옵니다.';
+}
+
+function renderQr() {
+  var q = state.qr;
+  var y = state.yt;
+  var guide = '';
+  var body = '';
+
+  if (q.tab === 'qr') {
+    if (q.step === 1) guide = '1단계: 어떤 QR코드를 찍어볼까요? 식당 메뉴판이나 마트 할인권을 골라보세요.';
+    else if (q.step === 2 && !q.aligned) guide = '2단계: 카메라 화면이에요. 손가락으로 화면을 움직여 QR코드를 노란 네모칸 안에 넣어보세요.';
+    else if (q.step === 2 && q.aligned) guide = '잘하고 계세요! QR코드가 네모칸 안에 들어왔어요. 잠시만 기다리면 저절로 읽힙니다.';
+    else guide = '3단계: QR코드를 읽었어요! 화면에 나온 내용을 확인해 보세요.';
+    body = renderQrBody();
+  } else {
+    if (y.full) guide = '지금은 전체화면이에요. 영상이 화면 가득 커졌습니다. 나가시려면 오른쪽 아래 ⛶ 버튼을 다시 눌러주세요.';
+    else guide = '영상 아래 버튼을 하나씩 눌러보세요. 소리를 키우고, 자막을 켜고, 전체화면으로 크게 볼 수 있어요.';
+    body = renderYoutube();
+  }
+
+  return '' +
+    '<div class="panel panel-red">' +
+      '<div class="row-between">' +
+        '<h1 class="h1">📷 QR코드 &amp; 유튜브</h1>' +
+        speakBtn(qrSpeakText()) +
+      '</div>' +
+      '<div class="tabs mt-3">' +
+        '<button type="button" class="tab ' + (q.tab === 'qr' ? 'on' : '') + '" onclick="setQrTab(\'qr\')">📷 QR코드</button>' +
+        '<button type="button" class="tab ' + (q.tab === 'yt' ? 'on-red' : '') + '" onclick="setQrTab(\'yt\')">📺 유튜브</button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="guide mt-2">' +
+      '<span class="guide-emoji">🧑‍🦱</span>' +
+      '<div>' +
+        '<span class="guide-label">손주의 친절한 안내</span>' +
+        '<p class="guide-text">' + guide + '</p>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="mt-3">' + body + '</div>' +
+    (y.full ? '' : '');
+}
+
+/* ---------- 6-1. QR코드 ---------- */
+function buildQrGrid() {
+  var cells = [];
+  var i;
+  for (i = 0; i < 121; i++) cells.push(0);
+
+  function paint(col, row) {
+    if (col >= 0 && col < 11 && row >= 0 && row < 11) cells[row * 11 + col] = 1;
+  }
+  /* 세 모서리의 네모 표시 */
+  var corners = [[0, 0], [8, 0], [0, 8]];
+  for (var c = 0; c < corners.length; c++) {
+    var ox = corners[c][0];
+    var oy = corners[c][1];
+    for (var dx = 0; dx < 3; dx++) {
+      for (var dy = 0; dy < 3; dy++) paint(ox + dx, oy + dy);
+    }
+  }
+  /* 나머지는 규칙적인 무늬 */
+  for (var idx = 0; idx < 121; idx++) {
+    var col = idx % 11;
+    var row = Math.floor(idx / 11);
+    if (((col * 3 + row * 5) % 7) < 3) cells[idx] = 1;
+  }
+  var html = '';
+  for (i = 0; i < cells.length; i++) {
+    html += '<i class="' + (cells[i] ? 'on' : 'off') + '"></i>';
+  }
+  return html;
+}
+
+function renderQrBody() {
+  var q = state.qr;
+
+  if (q.step === 1) {
+    var cards = '';
+    for (var i = 0; i < qrTargets.length; i++) {
+      var t = qrTargets[i];
+      cards +=
+        '<button type="button" class="card card-red" onclick="chooseQrTarget(\'' + t.id + '\')">' +
+          '<div class="center">' +
+            '<div class="emoji-xl">' + t.emoji + '</div>' +
+            '<div class="h3 mt-2">' + t.name + '</div>' +
+            '<div class="small mt-2">' + t.where + '</div>' +
+          '</div>' +
+        '</button>';
+    }
+    return '<div class="grid grid-3">' + cards + '</div>' +
+      '<div class="notice notice-amber mt-3">💡 요즘 식당이나 마트에서 QR코드를 많이 씁니다. 카메라로 찍으면 메뉴판이나 쿠폰이 화면에 나와요.</div>';
+  }
+
+  if (q.step === 2) {
+    var qrPos = q.aligned ? 'qr-centered' : 'qr-tilt';
+    return '' +
+      '<div class="qr-camera">' +
+        '<div class="qr-code ' + qrPos + '">' + buildQrGrid() + '</div>' +
+        '<div class="qr-frame">' + (q.aligned ? '<span class="scan-line"></span>' : '') + '</div>' +
+        '<div class="camera-hint-bar">' +
+          (q.aligned ? '📷 QR코드를 읽는 중이에요...' : '노란 네모칸 안에 QR코드를 맞춰주세요') +
+        '</div>' +
+      '</div>' +
+      (q.aligned
+        ? '<div class="notice notice-green mt-3 center strong">✅ 잘 맞췄어요! 잠시만 기다려 주세요.</div>'
+        : '<button type="button" class="btn btn-orange btn-lg btn-block mt-3 hint-active" onclick="alignQr()">📷 네모칸에 맞추기</button>' +
+          '<button type="button" class="btn btn-gray btn-block mt-2" onclick="state.qr.step = 1; refresh();">↩️ 다른 QR 고르기</button>');
+  }
+
+  /* 결과 */
+  var t2 = q.target || qrTargets[0];
+  var resultHtml = '';
+
+  if (t2.result === 'menu') {
+    resultHtml =
+      '<div class="panel panel-soft-orange">' +
+        '<span class="pill pill-orange">🍽️ 우리 식당 메뉴판</span>' +
+        '<div class="mt-2">' +
+          '<div class="price-row"><span>김치찌개 정식</span><span>' + won(9000) + '</span></div>' +
+          '<div class="price-row"><span>된장찌개 정식</span><span>' + won(8500) + '</span></div>' +
+          '<div class="price-row"><span>불고기 정식</span><span>' + won(12000) + '</span></div>' +
+          '<div class="price-row"><span>공기밥</span><span>' + won(1000) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="notice notice-blue mt-3">💡 이 화면을 보시고 주문하시면 됩니다. 직원에게 화면을 보여주셔도 돼요.</div>';
+  } else if (t2.result === 'coupon') {
+    resultHtml =
+      '<div class="panel panel-red center">' +
+        '<span class="pill pill-red">🎟️ 3,000원 할인권</span>' +
+        '<div class="emoji-xl mt-2">🎟️</div>' +
+        '<h3 class="h2 mt-2">오늘 하루 3,000원 할인!</h3>' +
+        '<p class="body-txt mt-2">계산할 때 이 화면을 직원에게 보여주세요.</p>' +
+        '<div class="notice notice-red mt-2">사용 기간: 오늘까지 · 1인 1회</div>' +
+      '</div>' +
+      '<div class="notice notice-amber mt-3">💡 모르는 사람이 보낸 QR코드는 절대 찍지 마세요. 돈을 보내라는 QR은 사기일 수 있어요.</div>';
+  } else {
+    resultHtml =
+      '<div class="panel panel-soft-blue">' +
+        '<span class="pill pill-blue">🅿️ 주차 정산</span>' +
+        '<div class="mt-2">' +
+          '<div class="price-row"><span>차량 번호</span><span>12가 3456</span></div>' +
+          '<div class="price-row"><span>주차 시간</span><span>1시간 20분</span></div>' +
+          '<div class="price-row"><span>주차 요금</span><span class="big-price" style="font-size:1.4rem;">' + won(3000) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="notice notice-blue mt-3">💡 결제 버튼을 누르면 카드로 낼 수 있어요. 화면에 나오는 금액을 꼭 확인하세요.</div>';
+  }
+
+  return '' +
+    '<div class="center mt-1">' +
+      '<div class="emoji-xl">✅</div>' +
+      '<h2 class="h2" style="color:#047857;">QR코드를 읽었어요!</h2>' +
+      '<p class="small mt-2">' + t2.name + ' → 화면이 열렸습니다</p>' +
+    '</div>' +
+    '<div class="mt-3">' + resultHtml + '</div>' +
+    '<div class="row mt-3">' +
+      '<button type="button" class="btn btn-red grow" onclick="startQr()">🔄 다시 찍어보기</button>' +
+      '<button type="button" class="btn btn-navy grow" onclick="setQrTab(\'yt\')">📺 유튜브 배우기</button>' +
+    '</div>' +
+    '<div class="panel mt-3">' +
+      '<h3 class="h3">QR코드, 이것만 기억하세요</h3>' +
+      '<ul class="check-list mt-2">' +
+        '<li>카메라 앱을 열고 <strong>QR 모드</strong>를 고릅니다. (요즘은 그냥 카메라만 켜도 읽혀요)</li>' +
+        '<li><strong>네모칸 안</strong>에 QR이 들어오면 저절로 읽힙니다.</li>' +
+        '<li>안 읽히면 <strong>조금 멀리</strong> 대고, 밝은 곳에서 해보세요.</li>' +
+        '<li>모르는 사람이 보낸 QR은 <strong>찍지 마세요.</strong></li>' +
+      '</ul>' +
+    '</div>';
+}
+
+function chooseQrTarget(id) {
+  var found = null;
+  for (var i = 0; i < qrTargets.length; i++) {
+    if (qrTargets[i].id === id) found = qrTargets[i];
+  }
+  if (!found) return;
+  state.qr.target = found;
+  state.qr.step = 2;
+  state.qr.aligned = false;
+  refresh();
+}
+
+function alignQr() {
+  state.qr.aligned = true;
+  refresh();
+  later(function () {
+    state.qr.step = 3;
+    state.qr.aligned = false;
+    speakText('QR코드를 잘 읽었습니다. 화면에 나온 내용을 확인해 보세요.');
+    refresh();
+  }, 1400);
+}
+
+/* ---------- 6-2. 유튜브 ---------- */
+function renderYoutube() {
+  var y = state.yt;
+  var caption = (y.captions && y.playing) ? '오늘은 부산 바다를 함께 걸어볼까요? 파도 소리가 참 좋습니다.' : '';
+  var mutedLabel = y.muted ? '소리 꺼짐' : ('소리 ' + y.volume + '%');
+
+  return '' +
+    '<div class="yt-wrap ' + (y.full ? 'fullscreen' : '') + '">' +
+      '<div class="yt-player">' +
+        '<div class="yt-scene">' +
+          '<span class="emoji-xl">🌊</span>' +
+          '<span class="t1">부산 바다 산책 (연습 영상)</span>' +
+          '<span class="t2">' + (y.playing ? '재생 중' : '일시정지') + ' · ' + mutedLabel + '</span>' +
+        '</div>' +
+        (caption ? '<div class="yt-caption">' + caption + '</div>' : '') +
+      '</div>' +
+      '<div class="yt-progress"><span></span></div>' +
+      '<div class="yt-controls">' +
+        '<button type="button" class="yt-btn" onclick="toggleYtPlay()">' + (y.playing ? '⏸ 멈춤' : '▶️ 재생') + '</button>' +
+        '<button type="button" class="yt-btn ' + (y.muted ? 'on' : '') + '" onclick="toggleYtMute()">' + (y.muted ? '🔇 켜기' : '🔊 소리') + '</button>' +
+        '<button type="button" class="yt-btn ' + (y.captions ? 'on' : '') + '" onclick="toggleYtCaptions()">CC 자막</button>' +
+        '<button type="button" class="yt-btn ' + (y.full ? 'on' : '') + '" onclick="toggleYtFull()">⛶ 전체</button>' +
+        '<span class="yt-volume">' +
+          '<span class="small" style="color:#E5E7EB;">🔉</span>' +
+          '<input type="range" class="slider" min="0" max="100" value="' + y.volume + '" oninput="updateYtVolume(this.value)" aria-label="영상 소리 크기">' +
+          '<span class="small" id="yt-vol-label" style="color:#E5E7EB;min-width:2.6rem;">' + y.volume + '%</span>' +
+        '</span>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="panel mt-3">' +
+      '<h3 class="h3">지금 화면 상태</h3>' +
+      '<ul class="check-list mt-2">' +
+        '<li>재생: <strong>' + (y.playing ? '재생 중' : '멈춤') + '</strong></li>' +
+        '<li>소리: <strong>' + (y.muted ? '꺼짐 (🔇)' : ('켜짐 ' + y.volume + '% (🔊)')) + '</strong></li>' +
+        '<li>자막: <strong>' + (y.captions ? '켜짐 (CC)' : '꺼짐') + '</strong></li>' +
+        '<li>화면: <strong>' + (y.full ? '전체화면' : '보통 크기') + '</strong></li>' +
+      '</ul>' +
+    '</div>' +
+
+    '<div class="notice notice-amber mt-3">💡 영상 아래 <strong>⛶ 전체화면</strong>을 누르면 영상이 화면 가득 커집니다. 다시 누르면 원래대로 돌아와요.</div>' +
+    '<div class="panel mt-3">' +
+      '<h3 class="h3">유튜브, 이것만 알면 돼요</h3>' +
+      '<ul class="check-list mt-2">' +
+        '<li>영상을 <strong>한 번 누르면</strong> 재생·멈춤이 됩니다.</li>' +
+        '<li><strong>CC 자막</strong>을 켜면 말이 글자로 나옵니다.</li>' +
+        '<li>소리는 <strong>🔊 버튼</strong>이나 옆의 막대로 조절하세요.</li>' +
+        '<li>보기 불편하면 <strong>⛶ 전체화면</strong>으로 크게 보세요.</li>' +
+      '</ul>' +
+    '</div>' +
+    '<button type="button" class="btn btn-gray btn-block mt-3" onclick="setQrTab(\'qr\')">📷 QR코드 배우기</button>';
+}
+
+function toggleYtPlay() {
+  state.yt.playing = !state.yt.playing;
+  refresh();
+}
+
+function toggleYtMute() {
+  state.yt.muted = !state.yt.muted;
+  refresh();
+}
+
+function toggleYtCaptions() {
+  state.yt.captions = !state.yt.captions;
+  refresh();
+}
+
+function toggleYtFull() {
+  state.yt.full = !state.yt.full;
+  refresh();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateYtVolume(value) {
+  var vol = Number(value);
+  state.yt.volume = vol;
+  if (vol > 0) state.yt.muted = false;
+  var label = document.getElementById('yt-vol-label');
+  if (label) label.textContent = vol + '%';
+}
+
+
+/* ============================================================
+   메뉴 7. 병원 접수 & 모바일 건강보험증
+   ============================================================ */
+var hospitalDepts = [
+  { id: 'nae', name: '내과', emoji: '🩺', note: '배가 아프고 소화가 안 될 때' },
+  { id: 'jeong', name: '정형외과', emoji: '🦴', note: '허리·무릎·어깨가 아플 때' },
+  { id: 'an', name: '안과', emoji: '👁️', note: '눈이 침침하고 잘 안 보일 때' },
+  { id: 'i', name: '이비인후과', emoji: '👂', note: '목·코·귀가 아플 때' },
+  { id: 'pi', name: '피부과', emoji: '🧴', note: '피부가 가렵고 발진이 났을 때' },
+  { id: 'jung', name: '정신건강의학과', emoji: '🧠', note: '잠이 안 오고 마음이 답답할 때' }
+];
+
+var hospitalPatient = { name: '김순자', birth: '490315', age: '1949년생' };
+
+function startHospital() {
+  state.hospital = { tab: 'reception', step: 1, birth: '', dept: null, number: 27 };
+  navigateTo('hospital');
+}
+
+function setHospitalTab(tab) {
+  state.hospital.tab = tab;
+  refresh();
+}
+
+function hospitalSpeakText() {
+  var h = state.hospital;
+  if (h.tab === 'insurance') {
+    return '모바일 건강보험증 보여드리는 방법입니다. 정부24 앱에서 모바일 건강보험증을 열고, 병원 접수 창구에 화면을 보여주시면 됩니다.';
+  }
+  if (h.step === 1) return '병원 무인접수기 연습입니다. 화면을 눌러 접수를 시작해 보세요.';
+  if (h.step === 2) return '신분증을 화면 아래에 대주세요. 주민등록증이나 운전면허증이면 됩니다.';
+  if (h.step === 3) return '접수기 화면에 김순자 님이라고 나왔습니다. 성함이 맞으면 네 맞습니다를 눌러주세요.';
+  if (h.step === 4) return '생년월일 여섯 자리를 눌러주세요. 주민등록번호 앞 여섯 자리입니다. 예를 들어 사구 공 삼 일오 입니다.';
+  if (h.step === 5) return '어디가 불편하신지 골라주세요. 진료과를 누르면 접수가 끝납니다.';
+  return '접수가 끝났습니다. 접수번호 이십칠 번, 대기실 전광판을 보시면 됩니다.';
+}
+
+function renderHospital() {
+  var h = state.hospital;
+  var guide = '';
+  var body = '';
+  var title = '';
+
+  if (h.tab === 'reception') {
+    if (h.step === 1) guide = '1단계: 병원 무인접수기예요. 화면 가운데 접수 시작하기를 눌러보세요.';
+    else if (h.step === 2) guide = '2단계: 신분증을 접수기 아래쪽에 대주세요. 주민등록증이나 운전면허증이면 됩니다.';
+    else if (h.step === 3) guide = '3단계: 화면에 성함이 나왔어요. 맞으면 “네, 맞습니다”를 눌러주세요.';
+    else if (h.step === 4) guide = '4단계: 생년월일 여섯 자리를 눌러주세요. 주민등록번호 앞 여섯 자리예요.';
+    else if (h.step === 5) guide = '5단계: 어디가 불편하세요? 알맞은 진료과를 눌러주세요.';
+    else guide = '6단계: 접수가 끝났어요! 접수번호를 확인하고 대기실로 가시면 됩니다.';
+    title = '🏥 병원 무인접수기 연습';
+    body = renderReception();
+  } else {
+    guide = '휴대폰 건강보험증을 병원에 보여드리는 방법이에요. 정부24 앱에서 열 수 있습니다.';
+    title = '📱 모바일 건강보험증';
+    body = renderInsurance();
+  }
+
+  var dots = '';
+  if (h.tab === 'reception') {
+    for (var i = 1; i <= 6; i++) {
+      var cls = 'step-dot';
+      if (h.step > i) cls += ' done';
+      if (h.step === i) cls += ' on';
+      dots += '<span class="' + cls + '"></span>';
+    }
+    dots = '<div class="steps" aria-hidden="true">' + dots + '</div><span class="pill pill-gray">' + h.step + ' / 6</span>';
+  } else {
+    dots = '<span class="pill pill-blue">휴대폰 건강보험증</span>';
+  }
+
+  return '' +
+    '<div class="row-between">' + dots + '</div>' +
+
+    '<div class="panel panel-navy mt-2">' +
+      '<div class="row-between">' +
+        '<h1 class="h1">🏥 병원 접수 &amp; 건강보험증</h1>' +
+        speakBtn(hospitalSpeakText()) +
+      '</div>' +
+      '<div class="tabs mt-3">' +
+        '<button type="button" class="tab ' + (h.tab === 'reception' ? 'on' : '') + '" onclick="setHospitalTab(\'reception\')">🏥 무인접수기</button>' +
+        '<button type="button" class="tab ' + (h.tab === 'insurance' ? 'on' : '') + '" onclick="setHospitalTab(\'insurance\')">📱 건강보험증</button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="guide mt-2">' +
+      '<span class="guide-emoji">🧑‍🦱</span>' +
+      '<div>' +
+        '<span class="guide-label">손주의 친절한 안내</span>' +
+        '<p class="guide-text">' + guide + '</p>' +
+      '</div>' +
+    '</div>' +
+
+    '<h2 class="h2 mt-3">' + title + '</h2>' +
+    '<div class="mt-2">' + body + '</div>';
+}
+
+/* ---------- 7-1. 무인접수기 ---------- */
+function renderReception() {
+  var h = state.hospital;
+
+  /* 키오스크 화면 틀 */
+  function frame(inner) {
+    return '' +
+      '<div class="kiosk-frame">' +
+        '<div class="kiosk-head">' +
+          '<span class="kiosk-head-title">🏥 우리병원 무인접수기</span>' +
+          '<span class="kiosk-tag">' + (h.step < 6 ? '접수 중' : '접수 완료') + '</span>' +
+        '</div>' +
+        '<div class="kiosk-body">' + inner + '</div>' +
+      '</div>';
+  }
+
+  if (h.step === 1) {
+    return frame(
+      '<div class="center" style="margin:auto 0;">' +
+        '<div class="emoji-xl">🏥</div>' +
+        '<h3 class="h2 mt-2">어르신, 어서 오세요</h3>' +
+        '<p class="lead mt-2">진료를 받으시려면 먼저 접수를 해야 합니다.</p>' +
+        '<button type="button" class="btn btn-navy btn-lg mt-3 hint-active" onclick="state.hospital.step = 2; refresh();">접수 시작하기</button>' +
+        '<div class="notice notice-blue mt-3">🪪 신분증(주민등록증·운전면허증)을 준비해 주세요.</div>' +
+      '</div>'
+    );
+  }
+
+  if (h.step === 2) {
+    return frame(
+      '<div class="center" style="margin:auto 0;">' +
+        '<div class="emoji-xl">🪪</div>' +
+        '<h3 class="h2 mt-2">신분증을 대주세요</h3>' +
+        '<p class="lead mt-2">화면 아래 <strong>신분증 놓는 곳</strong>에 올려주세요.</p>' +
+        '<div class="notice notice-amber mt-3" style="border-style:dashed;border-width:3px;padding:1.3rem;">' +
+          '⬇️ 신분증을 올려놓는 곳 ⬇️' +
+        '</div>' +
+        '<button type="button" class="btn btn-orange btn-lg mt-3 hint-active" onclick="scanIdCard()">🪪 신분증 올리기</button>' +
+      '</div>'
+    );
+  }
+
+  if (h.step === 3) {
+    return frame(
+      '<div class="center" style="margin:auto 0;">' +
+        '<div class="emoji-xl">👵</div>' +
+        '<h3 class="h2 mt-2">' + hospitalPatient.name + ' 님</h3>' +
+        '<p class="lead mt-2">' + hospitalPatient.age + ' · 성함이 맞으십니까?</p>' +
+        '<div class="row mt-3" style="justify-content:center;">' +
+          '<button type="button" class="btn btn-navy btn-lg hint-active" onclick="state.hospital.step = 4; refresh();">네, 맞습니다</button>' +
+          '<button type="button" class="btn btn-gray" onclick="showModal(\'접수기에서는 이렇게 해요\', \'성함이 다르면 옆에 있는 직원에게 말씀하시면 도와드립니다. 이번 연습에서는 “네, 맞습니다”를 눌러주세요.\', \'🙋\')">아니에요</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  if (h.step === 4) {
+    var boxes = '';
+    for (var i = 0; i < 6; i++) {
+      var ch = h.birth.charAt(i);
+      boxes += '<div class="birth-box ' + (ch ? 'filled' : '') + '">' + (ch || '') + '</div>';
+    }
+    var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+    var keyHtml = '';
+    for (var k = 0; k < keys.length; k++) {
+      keyHtml += '<button type="button" class="key" onclick="addBirthDigit(\'' + keys[k] + '\')">' + keys[k] + '</button>';
+    }
+    keyHtml += '<button type="button" class="key wide" onclick="deleteBirthDigit()">⌫ 지우기</button>';
+    keyHtml += '<button type="button" class="key" onclick="addBirthDigit(\'0\')">0</button>';
+    keyHtml += '<button type="button" class="key wide ' + (h.birth.length === 6 ? 'hint-active' : '') + '" style="' + (h.birth.length === 6 ? '' : 'opacity:.45;') + '" onclick="confirmBirth()">✔ 확인</button>';
+
+    return frame(
+      '<div class="center">' +
+        '<h3 class="h2">생년월일 6자리를 눌러주세요</h3>' +
+        '<p class="small mt-2">주민등록번호 앞 여섯 자리입니다. (예: 49년 3월 15일 → 490315)</p>' +
+        '<div class="birth-boxes">' + boxes + '</div>' +
+        '<div class="keypad">' + keyHtml + '</div>' +
+      '</div>'
+    );
+  }
+
+  if (h.step === 5) {
+    var cards = '';
+    for (var d = 0; d < hospitalDepts.length; d++) {
+      var dept = hospitalDepts[d];
+      cards +=
+        '<button type="button" class="dept-card" onclick="chooseDept(\'' + dept.id + '\')">' +
+          '<span class="emoji-lg">' + dept.emoji + '</span>' +
+          '<span class="grow">' +
+            '<span class="h3" style="display:block;">' + dept.name + '</span>' +
+            '<span class="small">' + dept.note + '</span>' +
+          '</span>' +
+        '</button>';
+    }
+    return frame(
+      '<div>' +
+        '<h3 class="h2">어디가 불편하세요?</h3>' +
+        '<p class="small mt-2">진료 받으실 과를 눌러주세요.</p>' +
+        '<div class="grid grid-2 mt-3">' + cards + '</div>' +
+      '</div>'
+    );
+  }
+
+  /* 6단계: 완료 */
+  var deptName = h.dept ? h.dept.name : '내과';
+  var deptEmoji = h.dept ? h.dept.emoji : '🩺';
+  return frame(
+    '<div class="center" style="margin:auto 0;">' +
+      '<div class="emoji-xl">✅</div>' +
+      '<h3 class="h2" style="color:#047857;">접수가 끝났습니다</h3>' +
+      '<p class="body-txt mt-2">' + hospitalPatient.name + ' 님, 잠시만 기다려 주세요.</p>' +
+      '<div class="receipt mt-3">' +
+        '<div class="small" style="border-bottom:2px dashed #94A3B8;padding-bottom:.4rem;margin-bottom:.5rem;">[진료 접수증]</div>' +
+        '<div class="strong">접수 번호</div>' +
+        '<div style="font-size:3rem;font-weight:900;line-height:1.1;margin:.2rem 0;color:#1E3A8A;">' + h.number + '번</div>' +
+        '<div class="small" style="border-top:2px dashed #94A3B8;padding-top:.4rem;margin-top:.5rem;">' +
+          deptEmoji + ' ' + deptName + '<br>앞에 <strong>3명</strong> 기다리고 있어요' +
+        '</div>' +
+      '</div>' +
+      '<p class="body-txt mt-3">대기실 <strong>전광판</strong>에 <strong>' + h.number + '번</strong>이 나오면<br>진료실로 들어가시면 됩니다.</p>' +
+    '</div>' +
+    '<div class="row" style="justify-content:center;">' +
+      '<button type="button" class="btn btn-green" onclick="setHospitalTab(\'insurance\')">📱 건강보험증 보여주기</button>' +
+      '<button type="button" class="btn btn-gray" onclick="startHospital()">🔄 다시 연습하기</button>' +
+    '</div>'
+  );
+}
+
+function scanIdCard() {
+  state.hospital.step = 3;
+  speakText('신분증을 확인했습니다. 김순자 님, 성함이 맞으십니까?');
+  refresh();
+}
+
+function addBirthDigit(digit) {
+  if (state.hospital.birth.length >= 6) return;
+  state.hospital.birth += digit;
+  refresh();
+}
+
+function deleteBirthDigit() {
+  state.hospital.birth = state.hospital.birth.slice(0, -1);
+  refresh();
+}
+
+function confirmBirth() {
+  if (state.hospital.birth.length !== 6) {
+    showModal('여섯 자리를 눌러주세요', '생년월일 여섯 자리를 모두 누르면 확인 버튼이 켜집니다.', '🔢');
+    return;
+  }
+  state.hospital.step = 5;
+  refresh();
+}
+
+function chooseDept(deptId) {
+  var found = null;
+  for (var i = 0; i < hospitalDepts.length; i++) {
+    if (hospitalDepts[i].id === deptId) found = hospitalDepts[i];
+  }
+  if (!found) return;
+  state.hospital.dept = found;
+  state.hospital.step = 6;
+  speakText('접수가 끝났습니다. 접수번호 이십칠 번입니다. 대기실 전광판을 봐주세요.');
+  refresh();
+}
+
+/* ---------- 7-2. 모바일 건강보험증 ---------- */
+function renderInsurance() {
+  var h = state.hospital;
+  var bright = state.brightId ? true : false;
+
+  return '' +
+    '<div class="panel">' +
+      '<h3 class="h3">휴대폰으로 건강보험증 보여주기</h3>' +
+      '<ol class="num-list mt-2">' +
+        '<li><strong>정부24 앱</strong>을 엽니다. (없으면 앱스토어에서 ‘정부24’를 받으세요)</li>' +
+        '<li>아래쪽 메뉴에서 <strong>[모바일 건강보험증]</strong>을 누릅니다.</li>' +
+        '<li>지문이나 비밀번호로 <strong>본인 확인</strong>을 합니다.</li>' +
+        '<li>병원 접수 창구에서 <strong>화면을 보여주세요.</strong> 직원이 QR코드를 찍습니다.</li>' +
+      '</ol>' +
+    '</div>' +
+
+    '<div class="mt-3">' +
+      '<div class="id-card ' + (bright ? 'bright' : '') + '">' +
+        '<div class="row-between">' +
+          '<span class="small" style="color:#DBEAFE;">대한민국 건강보험증</span>' +
+          '<span class="small" style="color:#DBEAFE;">모바일</span>' +
+        '</div>' +
+        '<div class="id-name mt-2">' + hospitalPatient.name + '</div>' +
+        '<div class="id-row"><span>생년월일 ' + hospitalPatient.birth + '</span><span>' + hospitalPatient.age + '</span></div>' +
+        '<div class="id-row"><span>보험증 번호</span><span>1-234567890</span></div>' +
+        '<div class="barcode" aria-label="건강보험증 바코드">' +
+          '<i style="flex:2;"></i><i style="flex:1;"></i><i style="flex:3;"></i><i style="flex:1;"></i>' +
+          '<i style="flex:2;"></i><i style="flex:1;"></i><i style="flex:2;"></i><i style="flex:3;"></i>' +
+          '<i style="flex:1;"></i><i style="flex:2;"></i><i style="flex:1;"></i><i style="flex:2;"></i>' +
+          '<i style="flex:3;"></i><i style="flex:1;"></i><i style="flex:2;"></i>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-amber btn-block mt-2" onclick="toggleIdBright()">🔆 화면 밝기 최대로 (밝게 보이기)</button>' +
+      '<p class="small mt-2">' + (bright ? '지금은 가장 밝은 상태예요. 창구 직원이 잘 볼 수 있습니다.' : '실제로는 휴대폰을 밝게 해야 직원이 잘 볼 수 있어요.') + '</p>' +
+    '</div>' +
+
+    '<div class="panel panel-amber mt-3">' +
+      '<h3 class="h3">이것도 챙기세요</h3>' +
+      '<ul class="check-list mt-2">' +
+        '<li><strong>신분증</strong>(주민등록증·운전면허증)도 함께 가져가세요.</li>' +
+        '<li>휴대폰 <strong>배터리</strong>가 충분한지 확인하세요.</li>' +
+        '<li>병원에 따라 <strong>화면 캡처</strong>는 안 될 수 있어요. 앱 화면 그대로 보여주세요.</li>' +
+        '<li>어르신이 혼자 어려우시면 <strong>가족이나 병원 직원</strong>에게 도와달라고 하세요.</li>' +
+      '</ul>' +
+    '</div>' +
+
+    '<div class="notice notice-blue mt-3">💡 건강보험증이 없어도 <strong>신분증만 있으면</strong> 병원 접수는 됩니다. 건강보험 혜택을 받으려면 건강보험증이 필요해요.</div>' +
+
+    '<div class="row mt-3">' +
+      '<button type="button" class="btn btn-navy grow" onclick="setHospitalTab(\'reception\')">🏥 접수 연습하기</button>' +
+      '<button type="button" class="btn btn-gray grow" onclick="goHome()">🏠 처음으로</button>' +
+    '</div>';
+}
+
+function toggleIdBright() {
+  state.brightId = !state.brightId;
+  refresh();
+}
+
+
+/* ============================================================
+   시작
+   ============================================================ */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+
+</script>
+</body>
+</html>
